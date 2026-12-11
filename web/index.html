@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRAWDOWID</title><link rel="stylesheet" href="/static/styl.css"></head>
+<body><main>
+<h1>PRAWDOWID</h1>
+<p class="pod">Wklej wiadomość albo link, który budzi Twoje wątpliwości. Pokażemy, co mówią sprawdzone źródła. Gdy źródeł brak, powiemy to wprost.</p>
+<form id="f"><label for="t" class="pod">Treść do sprawdzenia</label>
+<textarea id="t" required maxlength="6000" placeholder="Np. Od 1 stycznia rząd zakazuje płatności gotówką."></textarea>
+<button type="submit">Sprawdź</button></form>
+<div class="przyklady" id="przyklady"></div>
+<div id="wynik" aria-live="polite"></div>
+<footer>To narzędzie pomocnicze, a nie „sędzia prawdy”. Werdykt wynika z jawnych reguł i źródeł z <a href="/api/zrodla">katalogu</a>, a nie z opinii modelu językowego.
+Nie zapisujemy danych osobowych: maskujemy je przed zapisem, a dziennik przechowujemy 7 dni. <button id="usun" type="button">Usuń moją sesję</button>
+<br><a href="/jakosc">Jak dobrze to działa: wyniki testów</a> · <a href="/telefon">Kanał SMS</a> · <a href="/moderator">Kolejka moderatora</a></footer>
+</main><script src="/static/app.js"></script></body></html>

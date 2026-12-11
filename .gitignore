@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+dane/dziennik*.db
+dane/lokalne/
+.env
+dane/lokalne-app.log

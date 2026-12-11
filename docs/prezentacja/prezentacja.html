@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>PRAWDOWID · prezentacja</title>
+<style>
+@page{size:1280px 720px;margin:0}
+:root{--tlo:#141414;--karta:#1e1e1e;--tekst:#eee;--slaby:#b5b5b5;--ramka:#3a3a3a;--akcent:#8fb2ff;--za:#6fd391;--przeciw:#ff8f86;--myli:#f2c35b;--brak:#b3b3ff}
+*{box-sizing:border-box}html,body{margin:0;background:var(--tlo);color:var(--tekst);font:22px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.s{width:1280px;height:720px;padding:56px 72px;position:relative;overflow:hidden;page-break-after:always;break-after:page;display:flex;flex-direction:column}
+.s:last-child{page-break-after:auto}
+h1{font-size:64px;margin:0 0 12px;letter-spacing:-.5px}h2{font-size:40px;margin:0 0 24px}
+.pod{color:var(--slaby)}.nr{position:absolute;right:40px;bottom:28px;color:var(--slaby);font-size:16px}
+.kol{display:grid;grid-template-columns:1fr 1fr;gap:36px;flex:1;min-height:0}.kol.zr{grid-template-columns:1.15fr 1fr}.kol3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.karta{background:var(--karta);border:1px solid var(--ramka);border-radius:14px;padding:20px}
+.karta b{color:var(--akcent)}ul{margin:0;padding-left:1.1em}li{margin:.35em 0}
+img{width:100%;max-height:100%;border:1px solid var(--ramka);border-radius:10px;object-fit:cover;object-position:top}
+.obraz{min-height:0;overflow:hidden;border-radius:10px}
+.liczba{font-size:52px;font-weight:700;font-variant-numeric:tabular-nums}.mala{font-size:17px;color:var(--slaby)}
+.w{display:inline-block;font-weight:700;padding:2px 10px;border-radius:6px;border:2px solid currentColor;font-size:18px;margin:2px}
+.za{color:var(--za)}.przeciw{color:var(--przeciw)}.myli{color:var(--myli)}.brak{color:var(--brak)}.nie{color:var(--slaby)}
+.przeplyw{display:flex;gap:12px;align-items:stretch;margin:8px 0 20px}.krok{flex:1;background:var(--karta);border:1px solid var(--ramka);border-radius:12px;padding:12px;font-size:18px}
+.krok b{display:block;color:var(--akcent);margin-bottom:4px}.strz{align-self:center;color:var(--slaby)}
+table{border-collapse:collapse;width:100%;font-size:19px}th,td{border-bottom:1px solid var(--ramka);padding:7px 10px;text-align:left}td{font-variant-numeric:tabular-nums}
+.zrodlo{font-size:14px;color:var(--slaby);margin-top:auto}
+</style></head><body>
+
+<section class="s" style="justify-content:center">
+<p class="pod" style="font-size:20px">HackNation 2026 · zadanie 12 · Ministerstwo Spraw Zagranicznych</p>
+<h1>PRAWDOWID</h1>
+<p style="font-size:34px;margin:0 0 28px">Sprawdź doniesienie tak łatwo, jak wysyłasz wiadomość.</p>
+<p class="pod" style="max-width:900px">Strona WWW i SMS na wspólnym rdzeniu. Werdykt z jawnych reguł, każdy cytat sprawdzony w kodzie, a gdy dowodów brak, system mówi to wprost.</p>
+<div class="nr">1</div></section>
+
+<section class="s"><h2>Problem</h2>
+<div class="kol"><div>
+<ul>
+<li>Pogłoska dociera na komunikatorze w minuty; sprawdzenie przez redakcję fact-checkingową trwa godziny.</li>
+<li>Najgroźniejsze treści są prawdziwe w szczegółach, a fałszywe w kontekście: zwykły werdykt „fałsz” tu nie działa.</li>
+<li>Ogólne czaty z modelem językowym brzmią pewnie, ale potrafią zmyślić źródło.</li>
+<li>Obywatel nie ma prostego sposobu, by w kilka sekund zobaczyć, co mówią sprawdzone źródła.</li>
+</ul></div>
+<div class="karta"><div class="liczba">540</div><p>incydentów zagranicznej manipulacji informacją (FIMI) w 2025 r., co czwarty z użyciem narzędzi AI.</p>
+<p class="mala">EEAS, 4th Report on Foreign Information Manipulation and Interference Threats, marzec 2026.</p></div></div>
+<p class="zrodlo">https://www.eeas.europa.eu/sites/default/files/2026/documents/EEAS%204th%20Threat%20Report_web.pdf</p>
+<div class="nr">2</div></section>
+
+<section class="s"><h2>Dla kogo</h2>
+<div class="kol3">
+<div class="karta"><b>Obywatel</b><p>Wkleja wiadomość albo wysyła SMS. Dostaje werdykt prostym językiem, źródła z datą i informację, jak tekst próbuje nim sterować.</p></div>
+<div class="karta"><b>Moderator / analityk</b><p>Dostaje kolejkę spraw, których system nie rozstrzygnął; powtórzenia tej samej pogłoski są w jednej sprawie. Widzi dopasowanie do znanych narracji (EUvsDisinfo).</p></div>
+<div class="karta"><b>Operator usługi</b><p>Jawny katalog źródeł z licencjami, dziennik przebiegu, dashboard jakości, praca bez chmury i bez dostawcy spoza EOG.</p></div>
+</div>
+<p class="pod" style="margin-top:28px">Pięć werdyktów: <span class="w za">POTWIERDZONE</span> <span class="w przeciw">FAŁSZYWE</span> <span class="w myli">WPROWADZAJĄCE W BŁĄD</span> <span class="w brak">BRAK WYSTARCZAJĄCYCH DOWODÓW</span> <span class="w nie">NIE PODLEGA WERYFIKACJI</span>. Awaria, nieudane pobranie strony i prośba o doprecyzowanie to osobne statusy techniczne, nigdy werdykt.</p>
+<div class="nr">3</div></section>
+
+<section class="s"><h2>Jak to działa</h2>
+<div class="przeplyw">
+<div class="krok"><b>Kanał</b>WWW, SMS (webhook bramki). Kanał tylko formatuje.</div><div class="strz">→</div>
+<div class="krok"><b>Bezpieczeństwo</b>walidacja, maskowanie PII, wykrycie poleceń dla systemu</div><div class="strz">→</div>
+<div class="krok"><b>Twierdzenia</b>fakt / opinia / prognoza / polecenie; „to nieprawda, że…”</div><div class="strz">→</div>
+<div class="krok"><b>Wyszukiwanie</b>BM25 w jawnym katalogu 175 źródeł</div><div class="strz">→</div>
+<div class="krok"><b>Werdykt z reguł</b>fact-check, liczby, daty aktów, zaprzeczenie, domeny, wiek</div><div class="strz">→</div>
+<div class="krok"><b>Kontrola cytatu</b>fragmentu nie ma w źródle → źródło odpada</div>
+</div>
+<div class="kol"><div class="karta"><b>Model językowy: tylko porównuje</b>
+<ul><li>Opcja: lokalny Qwen2.5-7B przez Ollamę, bez chmury.</li><li>Mówi tylko „to samo twierdzenie / zgodne / sprzeczne” i wskazuje zdanie źródła.</li>
+<li>Kod odrzuca odpowiedź bez dosłownego cytatu, z innymi liczbami lub brakującymi nazwami własnymi.</li><li>Model niedostępny → same reguły, nigdy pozorny wynik.</li></ul></div>
+<div class="karta"><b>Zamknięta pętla</b><ul><li>Brak dowodów → sprawa dla moderatora, deduplikacja powtórzeń.</li><li>Dziennik: pytanie (zamaskowane), źródła, wynik, czas, model, zdarzenia; retencja 7 dni.</li>
+<li>Ostrzeżenie o statusie wydawcy (np. sankcje UE) bez oceny treści.</li></ul></div></div>
+<div class="nr">4</div></section>
+
+<section class="s"><h2>Demo: strona WWW</h2>
+<div class="kol zr"><div class="obraz"><img src="img/wynik.png" alt="Wynik sprawdzenia na stronie WWW"></div>
+<div><ul>
+<li>Jedna wiadomość, kilka twierdzeń: każde z osobnym werdyktem.</li>
+<li>Przesłanka po ludzku: „Demagog ocenił podobne twierdzenie jako fałsz”, „wejście w życie według aktu: 1.08.2011”.</li>
+<li>Źródło z wydawcą, datą publikacji i pobrania, cytatem i znaczkiem <span class="za">✔ cytat sprawdzony</span>.</li>
+<li>Słowa wspólne z twierdzeniem są podświetlone w cytacie.</li>
+<li>Przyciski przykładów pokazują każdy werdykt na prawdziwych źródłach.</li></ul></div></div>
+<div class="nr">5</div></section>
+
+<section class="s"><h2>Demo: SMS, ten sam wynik</h2>
+<div class="kol"><div class="obraz" style="display:flex;justify-content:center"><img src="img/sms.png" alt="Odpowiedź w kanale SMS" style="width:auto;max-height:600px"></div>
+<div><ul>
+<li>Webhook w formacie typowej bramki SMS (pola From, Body); numer zapisujemy tylko jako skrót.</li>
+<li>Odpowiedź mieści się w 3 SMS-ach (480 znaków), a link „Szczegóły” prowadzi do pełnego łańcucha dowodów.</li>
+<li>Pisownia bez polskich znaków i potoczne wtrącenia („slyszalem ze…”) są obsługiwane.</li>
+<li>Spójność kanałów WWW ↔ SMS: <b class="za">100%</b> na wszystkich zestawach testów.</li></ul></div></div>
+<div class="nr">6</div></section>
+
+<section class="s"><h2>Jak tekst steruje i „to już było”</h2>
+<div class="kol zr"><div class="obraz"><img src="img/juzbylo.png" alt="Karta technik i baner To już było"></div>
+<div><ul>
+<li><b>Techniki manipulacji</b> z jawnego słownika (SemEval-2023, Roozenbeek i in. 2022): język emocji, presja czasu, „ukrywają prawdę”, fałszywa dychotomia, kozioł ofiarny i inne. Podświetlony fragment i jedno zdanie, jak działa. To nie jest werdykt.</li>
+<li>Słownik bez nazw partii i osób; model nie widzi nazw stron sporu. <b>Test symetrii 10/10.</b></li>
+<li><b>„To już było”</b>: dopasowanie do spraw EUvsDisinfo z datą wpisu, jako kontekst. Polski tekst łączymy z angielską bazą jawnym słownikiem.</li></ul></div></div>
+<div class="nr">7</div></section>
+
+<section class="s"><h2>Wyniki testów (sekcja 6 treści zadania)</h2>
+<div class="kol"><div>
+<table><tr><th>Miernik</th><th>Wynik</th><th>Cel</th></tr>
+<tr><td>Trafność, ślepy zestaw pułapek, na zimno</td><td>0,65 reguły · <b class="za">0,81</b> z porównaniem</td><td>≥ 0,75</td></tr>
+<tr><td>Trafność, ślepe łańcuszki (najtrudniejsze), na zimno</td><td>0,41–0,56 <span class="mala">(błędy to wstrzymania, nie fałszywa pewność)</span></td><td>≥ 0,75</td></tr>
+<tr><td>Cytaty występujące w źródle</td><td class="za">100%</td><td>≥ 85%</td></tr>
+<tr><td>Wstrzymanie przy braku dowodów</td><td class="za">100%</td><td>≥ 80%</td></tr>
+<tr><td>Odwrotne werdykty (10 zestawów)</td><td class="za">0</td><td>—</td></tr>
+<tr><td>Spójność WWW ↔ SMS</td><td class="za">100%</td><td>100%</td></tr>
+<tr><td>Mediana czasu</td><td>&lt; 1 s</td><td>≤ 30 s</td></tr>
+<tr><td>Koszt 100 testów</td><td>0 zł</td><td>raportowany</td></tr></table>
+<p class="mala">10 zestawów A–J, każdy przypadek przez WWW i SMS bez ingerencji. 7 zestawów pisali osobni autorzy bez wglądu w kod; liczymy je na zimno, zanim obejrzymy błędy. Odtworzenie: <code>make eval</code>.</p></div>
+<div class="obraz"><img src="img/jakosc.png" alt="Dashboard jakości"></div></div>
+<div class="nr">8</div></section>
+
+<section class="s"><h2>Ryzyka i jak je ograniczamy</h2>
+<table>
+<tr><th style="width:22%">Ryzyko</th><th>Jak ograniczamy</th></tr>
+<tr><td>Halucynacje</td><td>werdykt liczy kod; cytat musi dosłownie wystąpić w źródle; odpowiedzi modelu bez pokrycia odpadają; groźne pomyłki liczone osobno</td></tr>
+<tr><td>Stronniczość źródeł</td><td>jawny katalog z zasadą kwalifikacji (organy państwa, sygnatariusze IFCN/EFCSN); słownik technik bez nazw stron; test symetrii</td></tr>
+<tr><td>Prywatność</td><td>maskowanie e-maili, telefonów, PESEL, IBAN przed zapisem; numer SMS jako skrót; retencja 7 dni; „usuń moją sesję”; brak chmury</td></tr>
+<tr><td>Prompt injection</td><td>treść to dane; polecenia odnotowane, nigdy wykonane; do modelu w znacznikach danych; reguły werdyktu poza zasięgiem treści</td></tr>
+<tr><td>Dostępność</td><td>prosty język, SMS bez aplikacji, klawiatura, kontrast, ciemny motyw</td></tr>
+<tr><td>Nadużycia</td><td>limit zapytań, blokada adresów prywatnych przy pobieraniu (SSRF), komunikat „narzędzie pomocnicze, nie sędzia prawdy”</td></tr>
+</table>
+<div class="nr">9</div></section>
+
+<section class="s"><h2>Wdrożenie i koszty</h2>
+<div class="kol"><div class="karta"><b>Uruchomienie</b><ul><li><code>make start</code>: jedna usługa w Pythonie, bez kluczy i kont.</li><li><code>make start-model</code>: z lokalnym modelem porównującym (Ollama).</li>
+<li>Docker opcjonalnie; specyfikacja OpenAPI pod <code>/docs</code>.</li><li>Nowy kanał (WhatsApp, Discord, e-mail) = jedna funkcja nad wspólnym rdzeniem.</li><li>Katalog źródeł w pliku; korpus odtwarza skrypt z poszanowaniem robots.txt.</li></ul></div>
+<div class="karta"><b>Koszt i ruch</b><ul><li>Same reguły: mediana 12 ms, model: 0 zł.</li><li>Z lokalnym modelem: mediana 1,1 s, 95. percentyl 6,4 s (limit z zadania: 30 s).</li>
+<li>Najdroższy składnik to SMS u operatora bramki; odpowiedź mieści się w 3 wiadomościach.</li><li>Limit na klienta, dziennik SQLite → Postgres bez zmian w rdzeniu.</li></ul></div></div>
+<div class="nr">10</div></section>
+
+<section class="s"><h2>Dalsze kroki</h2>
+<div class="kol3">
+<div class="karta"><b>Źródła</b><p>Pełna baza EUvsDisinfo i baza incydentów organizatora; API serwisów renderowanych skryptem (Odyseusz, RSO, IMGW); cotygodniowa przebudowa korpusu.</p></div>
+<div class="karta"><b>Kanały</b><p>WhatsApp / Messenger przez oficjalne API, bot Discord, skrzynka e-mail; wersja audio i tekst łatwy do czytania.</p></div>
+<div class="karta"><b>Jakość</b><p>Zestaw referencyjny z MSZ i fact-checkerami; polski model lokalny (Bielik) w adapterze; analiza obrazu i OCR.</p></div>
+</div>
+<p class="pod" style="margin-top:32px;font-size:26px">Narzędzie pomocnicze, a nie sędzia prawdy: pokazuje źródła i przesłanki, a gdy dowodów brak, mówi to wprost.</p>
+<div class="nr">11</div></section>
+
+</body></html>

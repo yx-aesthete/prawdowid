@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRAWDOWID · jakość</title><link rel="stylesheet" href="/static/styl.css"></head>
+<body><main>
+<p class="meta"><a href="/">← Sprawdź wiadomość</a></p>
+<h1>Jak dobrze to działa</h1>
+<p class="pod">Każdy zestaw testów przechodzi przez stronę WWW i kanał SMS, bez ręcznej ingerencji. Pokazujemy też wyniki, które nie wyglądają dobrze. Liczy się przede wszystkim <b>pomiar na zimno</b>: wynik ślepego zestawu zmierzony, zanim ktokolwiek obejrzał jego błędy.</p>
+<div id="glowne"></div>
+<h2>Wszystkie zestawy</h2>
+<div class="tabela"><table id="tab"><thead><tr><th scope="col">Zestaw</th><th scope="col">Kto pisał</th><th scope="col">Trafność, same reguły</th><th scope="col">Trafność z porównaniem</th><th scope="col">Wstrzymanie przy braku dowodów</th><th scope="col">Cytaty w źródle</th><th scope="col">Spójność WWW i SMS</th></tr></thead><tbody></tbody></table></div>
+<p class="meta">Trafność to macro-F1 po pięciu werdyktach. „Z porównaniem” oznacza, że lokalny model porównuje twierdzenie ze zdaniem źródła, a werdykt dalej liczą reguły. Zestawy, które pisaliśmy sami, i ślepe zestawy po obejrzeniu błędów mają wyniki zawyżone.</p>
+<h2>Karta „Jak tekst próbuje sterować”</h2>
+<p class="pod">Techniki manipulacji to nie werdykt, więc liczymy osobno: czy wskazania są trafne, czy nie ma alarmów na rzetelnych tekstach i czy zamiana stron sporu nie zmienia wyniku.</p>
+<div class="tabela"><table id="tech"><thead><tr><th scope="col">Tryb</th><th scope="col">Zestaw</th><th scope="col">Precyzja</th><th scope="col">Czułość</th><th scope="col">Alarmy na rzetelnych wiadomościach</th><th scope="col">Alarmy na tekstach urzędowych</th><th scope="col">Test symetrii</th></tr></thead><tbody></tbody></table></div>
+<p class="meta">Ślepy zestaw 1 oglądaliśmy po pierwszym pomiarze (na zimno: precyzja 95%, czułość 27%); zestaw 2 jest nietknięty. Słownik nie zawiera nazw partii ani osób. Model dostaje tekst z nazwami stron sporu zastąpionymi przez „[strona]” (bez tego test symetrii z modelem dawał 9/10).</p>
+<h2>Gdzie się mylimy</h2>
+<p class="pod">Pomyłki z najnowszego ślepego zestawu (oczekiwany → otrzymany). Wstrzymanie zamiast werdyktu jest bezpieczne; werdykt zamiast wstrzymania jest groźny i liczymy go osobno.</p>
+<ul id="pomylki"></ul>
+<p class="meta" id="stopka"></p>
+</main>
+<script>
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pct = (p) => p && p[1] ? `${Math.round(100 * p[0] / p[1])}% (${p[0]}/${p[1]})` : "n/d";
+const f1 = (x) => x == null ? "—" : x.toFixed(2).replace(".", ",");
+const NAZWA = { przypadki: "własny", przypadki_kontrolne: "kontrolny 1", przypadki_kontrolne2: "kontrolny 2",
+  przypadki_slepe: "ślepy 1", przypadki_slepe2: "ślepy 2", przypadki_slepe3: "ślepy 3", przypadki_slepe4: "ślepy 4" };
+fetch("/api/jakosc").then((r) => r.ok ? r.json() : Promise.reject(r.status)).then((j) => {
+  // nazwa zestawu: ze słownika albo z nazwy pliku („przypadki_slepe7” → „ślepy 7”)
+  for (const x of j.zestawy) { const m = x.zestaw.match(/slepe(\d*)$/); if (!NAZWA[x.zestaw]) NAZWA[x.zestaw] = m ? `ślepy ${m[1] || 1}` : x.zestaw; }
+  const z = j.zestawy, ost = [...z].reverse().find((x) => x.slepy);
+  const zimne = z.filter((x) => x.na_zimno_reguly != null);
+  const kafel = (t, v, o) => `<div class="kafel"><div class="meta">${esc(t)}</div><div class="liczba">${v}</div><div class="meta">${esc(o)}</div></div>`;
+  const proc = (p) => p && p[1] ? `${Math.round(100 * p[0] / p[1])}%` : "n/d", ile = (p) => p && p[1] ? `${p[0]} z ${p[1]}` : "";
+  const m = ost.model || ost.reguly;
+  document.querySelector("#glowne").innerHTML = `<div class="kafle">
+    ${kafel("Trafność na najnowszym ślepym zestawie (na zimno)", f1(ost.na_zimno_model ?? ost.na_zimno_reguly), `${NAZWA[ost.zestaw]}, ${ost.reguly.przypadkow} przypadków, cel ≥ 0,75`)}
+    ${kafel("Cytaty, które naprawdę są w źródle", proc(m.cytaty_w_zrodle), `${ile(m.cytaty_w_zrodle)}; sprawdza kod, nie model`)}
+    ${kafel("Wstrzymanie, gdy dowodów brak", proc(m.wstrzymanie_D), `${ile(m.wstrzymanie_D)}; cel ≥ 80%`)}
+    ${kafel("Spójność WWW i SMS", proc(m.spojnosc_kanalow), `${ile(m.spojnosc_kanalow)}; ten sam rdzeń, dwa kanały`)}</div>
+    <p class="pod">Pomiary na zimno kolejnych ślepych zestawów: ${zimne.map((x) => `${NAZWA[x.zestaw]}: ${f1(x.na_zimno_reguly)}${x.na_zimno_model != null ? ` (z porównaniem ${f1(x.na_zimno_model)})` : ""}`).join(" → ")}.</p>`;
+  document.querySelector("#tab tbody").innerHTML = z.map((x) => `<tr><th scope="row">${esc(NAZWA[x.zestaw] || x.zestaw)}</th><td>${esc(x.kto)}</td>
+    <td>${f1(x.reguly.macro_f1)}</td><td>${x.model ? f1(x.model.macro_f1) : "—"}</td><td>${pct((x.model || x.reguly).wstrzymanie_D)}</td>
+    <td>${pct((x.model || x.reguly).cytaty_w_zrodle)}</td><td>${pct((x.model || x.reguly).spojnosc_kanalow)}</td></tr>`).join("");
+  const TRYB = { slownik: "sam słownik", model: "słownik + model" };
+  document.querySelector("#tech tbody").innerHTML = Object.entries(j.techniki || {}).flatMap(([tryb, t]) => t.zestawy.map((z, i) =>
+    `<tr><th scope="row">${esc(TRYB[tryb] || tryb)}</th><td>${esc(z.plik.replace("testy/", ""))}</td><td>${Math.round(z.precyzja * 100)}%</td><td>${Math.round(z.czulosc * 100)}%</td>
+     <td>${z.alarmy[0]}/${z.alarmy[1]}</td><td>${i ? "" : t.urzedowe_alarmy.join("/")}</td><td>${i ? "" : t.symetria.join("/")}</td></tr>`)).join("");
+  const BRAK = "brak wystarczających dowodów", WERD = ["potwierdzone", "fałszywe", "wprowadzające w błąd"];
+  document.querySelector("#pomylki").innerHTML = (m.pomylki || []).map(([o, p, c]) =>
+    `<li>${esc(o)} → <b>${esc(p)}</b>: ${c} ${p === BRAK ? '<span class="znak ok">bezpieczne: wstrzymanie</span>' : (o === BRAK ? '<span class="znak zle">groźne: fałszywa pewność</span>' : (WERD.includes(o) && WERD.includes(p) ? '<span class="znak zle">groźne: odwrotny werdykt</span>' : ""))}</li>`).join("") || "<li>Brak pomyłek.</li>";
+  document.querySelector("#stopka").innerHTML = `Wygenerowano ${esc(j.wygenerowano)} poleceniem <code>make eval</code>. Szczegóły każdego przypadku: <code>docs/EWALUACJA-*.md</code>.`;
+}).catch((e) => { document.querySelector("#glowne").innerHTML = `<p class="blad">Brak raportu jakości (${esc(e)}). Uruchom: make eval.</p>`; });
+</script></body></html>

@@ -1,0 +1,35 @@
+:root{--na-akcencie:#fff;--tlo:#f7f7f4;--karta:#fff;--tekst:#1a1a1a;--slaby:#555;--ramka:#d8d8d2;--akcent:#1f4fa3;
+--za:#1d6b3a;--przeciw:#a3241f;--myli:#8a5a00;--brak:#4a4a7a;--nie:#555}
+@media (prefers-color-scheme:dark){:root{--na-akcencie:#0b1a33;--tlo:#141414;--karta:#1e1e1e;--tekst:#eee;--slaby:#b5b5b5;--ramka:#3a3a3a;--akcent:#8fb2ff;
+--za:#6fd391;--przeciw:#ff8f86;--myli:#f2c35b;--brak:#b3b3ff;--nie:#bbb}}
+*{box-sizing:border-box}body{margin:0;background:var(--tlo);color:var(--tekst);font:18px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}h1{font-size:1.6rem;margin:.4em 0}
+.pod{color:var(--slaby);margin-top:0}textarea{width:100%;min-height:120px;font:inherit;padding:12px;border:2px solid var(--ramka);border-radius:8px;background:var(--karta);color:var(--tekst)}
+button{font:inherit;font-weight:600;padding:12px 22px;border-radius:8px;border:0;background:var(--akcent);color:var(--na-akcencie);cursor:pointer;margin-top:8px}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--akcent);outline-offset:2px}
+.przyklady button{background:transparent;color:var(--akcent);border:1px solid var(--ramka);font-weight:400;font-size:.9rem;padding:6px 10px;margin:4px 4px 0 0}
+.karta{background:var(--karta);border:1px solid var(--ramka);border-radius:10px;padding:16px;margin:16px 0}
+.werdykt{display:inline-block;font-weight:700;padding:2px 10px;border-radius:6px;border:2px solid currentColor}
+.w-potwierdzone{color:var(--za)}.w-fałszywe{color:var(--przeciw)}.w-wprowadzające{color:var(--myli)}.w-brak{color:var(--brak)}.w-nie{color:var(--nie)}
+.tw{font-size:1.1rem;font-weight:600;margin:.5em 0}.sila{color:var(--slaby);font-size:.95rem}
+.dowod{border-left:4px solid var(--ramka);padding:6px 12px;margin:10px 0}.k-za{border-color:var(--za)}.k-przeciw{border-color:var(--przeciw)}.k-myli{border-color:var(--myli)}
+.dowod blockquote{margin:6px 0;font-style:italic}.meta{font-size:.9rem;color:var(--slaby)}
+.znak{font-size:.85rem;font-weight:600}.ok{color:var(--za)}.arch{color:var(--myli)}
+.interp{background:transparent;border:1px dashed var(--ramka);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.ostrz{border-left:4px solid var(--myli);padding:8px 12px;background:var(--karta)}
+.blad{border-left:4px solid var(--brak);padding:8px 12px;background:var(--karta)}
+.uwaga{border-left:4px solid var(--brak);padding:8px 12px;background:var(--karta);font-size:.95em}
+footer{color:var(--slaby);font-size:.9rem;margin:32px 0}a{color:var(--akcent)}
+.kafle{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0}
+.kafel{background:var(--karta);border:1px solid var(--ramka);border-radius:10px;padding:12px}
+.liczba{font-size:1.8rem;font-weight:700;font-variant-numeric:tabular-nums}
+.tabela{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--karta)}
+th,td{border:1px solid var(--ramka);padding:6px 8px;text-align:left;vertical-align:top}td{font-variant-numeric:tabular-nums}
+mark{background:color-mix(in srgb,var(--za) 22%,transparent);color:inherit;padding:0 2px;border-radius:3px}
+.zle{color:var(--przeciw)}
+mark.tech{background:color-mix(in srgb,var(--myli) 28%,transparent);border-bottom:2px solid var(--myli)}
+mark.tech sup{font-size:.7em;font-weight:700;margin-left:1px}
+.analizowany{white-space:pre-wrap;font-style:normal;border-left:4px solid var(--myli);padding:8px 12px;margin:8px 0;max-height:16em;overflow:auto}
+.techniki h2{font-size:1.15rem;margin:.2em 0}
+.juzbylo{border:2px solid var(--brak);border-radius:8px;padding:8px 12px;background:color-mix(in srgb,var(--brak) 12%,transparent)}
+mark.tech.z-modelu{border-bottom-style:dashed;background:color-mix(in srgb,var(--myli) 14%,transparent)}

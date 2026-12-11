@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRAWDOWID moderator</title><link rel="stylesheet" href="/static/styl.css">
+<style>table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{border-bottom:1px solid var(--ramka);padding:8px;text-align:left;vertical-align:top}</style></head>
+<body><main><h1>Kolejka moderatora</h1>
+<p class="pod">Nierozstrzygnięte pytania, pogrupowane według podobieństwa. „Rekomendacja” to sprawa założona, ale jeszcze nieprzekazana. „Przekazana” trafiła do moderatora, bo pytanie się powtórzyło albo dotyczy sprawy wysokiego ryzyka. W pilotażu ta strona jest za logowaniem.</p>
+<div id="s" aria-live="polite">Ładuję…</div></main>
+<script>
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Token moderatora (gdy serwer go wymaga) podaje się w adresie: /moderator#token=…; nie trafia do serwera w adresie.
+const token=new URLSearchParams(location.hash.slice(1)).get("token")||"";
+const H={"X-Token-Moderatora":token};
+async function laduj(){const r=await fetch("/api/sprawy",{headers:H});
+if(r.status===403){document.querySelector("#s").innerHTML='<p class="blad">Ta kolejka wymaga tokenu moderatora: otwórz /moderator#token=…</p>';return;}
+const l=await r.json();
+document.querySelector("#s").innerHTML=l.length?`<table><tr><th>Twierdzenie</th><th>Zgłoszeń</th><th>Ryzyko</th><th>Status</th><th>Ostatnio</th><th></th></tr>${l.map(x=>`<tr><td>${esc(x.twierdzenie)}</td><td>${x.zgloszen}</td><td>${x.wysokie_ryzyko?"wysokie":"—"}</td><td>${esc(x.status)}</td><td>${esc(x.zaktualizowana.slice(0,16).replace("T"," "))}</td><td>${x.status!=="zamknieta"?`<button data-id="${esc(x.id)}">Zamknij</button>`:""}</td></tr>`).join("")}</table>`:"<p>Brak spraw.</p>";}
+document.addEventListener("click",async e=>{const id=e.target.dataset.id;if(id){await fetch(`/api/sprawy/${encodeURIComponent(id)}/zamknij`,{method:"POST",headers:H});laduj();}});
+laduj();
+</script></body></html>

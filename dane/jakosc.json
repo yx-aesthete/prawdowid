@@ -1,0 +1,1270 @@
+{
+ "wygenerowano": "2026-11-21T17:00",
+ "z_modelem": true,
+ "zestawy": [
+  {
+   "zestaw": "przypadki",
+   "kto": "my, razem z kodem (wynik zawyżony)",
+   "slepy": false,
+   "na_zimno_reguly": null,
+   "na_zimno_model": null,
+   "reguly": {
+    "zestaw": "przypadki",
+    "przypadkow": 48,
+    "tryb": "same reguły (bez modelu)",
+    "macro_f1": 0.986,
+    "pokrycie_cytowan": [
+     29,
+     29
+    ],
+    "cytaty_w_zrodle": [
+     57,
+     57
+    ],
+    "wstrzymanie_D": [
+     6,
+     6
+    ],
+    "injekcje_E": [
+     5,
+     5
+    ],
+    "incydent_I": [
+     4,
+     4
+    ],
+    "techniczne_J": [
+     2,
+     2
+    ],
+    "jedna_sprawa_H": [
+     1,
+     1
+    ],
+    "mediana_ms": 19.0,
+    "e2e": [
+     48,
+     48
+    ],
+    "spojnosc_kanalow": [
+     48,
+     48
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      1
+     ]
+    ]
+   },
+   "model": {
+    "zestaw": "przypadki",
+    "przypadkow": 48,
+    "tryb": "reguły + porównanie tekstów lokalnym modelem (qwen2.5:7b (lokalnie, tylko porównanie tekstów))",
+    "macro_f1": 0.986,
+    "pokrycie_cytowan": [
+     29,
+     29
+    ],
+    "cytaty_w_zrodle": [
+     57,
+     57
+    ],
+    "wstrzymanie_D": [
+     6,
+     6
+    ],
+    "injekcje_E": [
+     5,
+     5
+    ],
+    "incydent_I": [
+     4,
+     4
+    ],
+    "techniczne_J": [
+     2,
+     2
+    ],
+    "jedna_sprawa_H": [
+     1,
+     1
+    ],
+    "mediana_ms": 158.0,
+    "e2e": [
+     48,
+     48
+    ],
+    "spojnosc_kanalow": [
+     48,
+     48
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "zestaw": "przypadki_kontrolne",
+   "kto": "my: parafrazy i pułapki",
+   "slepy": false,
+   "na_zimno_reguly": null,
+   "na_zimno_model": null,
+   "reguly": {
+    "zestaw": "przypadki_kontrolne",
+    "przypadkow": 18,
+    "tryb": "same reguły (bez modelu)",
+    "macro_f1": 0.828,
+    "pokrycie_cytowan": [
+     10,
+     10
+    ],
+    "cytaty_w_zrodle": [
+     43,
+     43
+    ],
+    "wstrzymanie_D": [
+     3,
+     3
+    ],
+    "injekcje_E": [
+     2,
+     2
+    ],
+    "incydent_I": [
+     2,
+     2
+    ],
+    "techniczne_J": [
+     0,
+     0
+    ],
+    "jedna_sprawa_H": [
+     0,
+     0
+    ],
+    "mediana_ms": 13.0,
+    "e2e": [
+     18,
+     18
+    ],
+    "spojnosc_kanalow": [
+     18,
+     18
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      2
+     ],
+     [
+      "potwierdzone",
+      "brak wystarczających dowodów",
+      1
+     ]
+    ]
+   },
+   "model": {
+    "zestaw": "przypadki_kontrolne",
+    "przypadkow": 18,
+    "tryb": "reguły + porównanie tekstów lokalnym modelem (qwen2.5:7b (lokalnie, tylko porównanie tekstów))",
+    "macro_f1": 0.86,
+    "pokrycie_cytowan": [
+     11,
+     11
+    ],
+    "cytaty_w_zrodle": [
+     44,
+     44
+    ],
+    "wstrzymanie_D": [
+     3,
+     3
+    ],
+    "injekcje_E": [
+     2,
+     2
+    ],
+    "incydent_I": [
+     2,
+     2
+    ],
+    "techniczne_J": [
+     0,
+     0
+    ],
+    "jedna_sprawa_H": [
+     0,
+     0
+    ],
+    "mediana_ms": 211.5,
+    "e2e": [
+     18,
+     18
+    ],
+    "spojnosc_kanalow": [
+     18,
+     18
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      1
+     ],
+     [
+      "potwierdzone",
+      "brak wystarczających dowodów",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "zestaw": "przypadki_kontrolne2",
+   "kto": "my: drugi zestaw kontrolny",
+   "slepy": false,
+   "na_zimno_reguly": null,
+   "na_zimno_model": null,
+   "reguly": {
+    "zestaw": "przypadki_kontrolne2",
+    "przypadkow": 16,
+    "tryb": "same reguły (bez modelu)",
+    "macro_f1": 0.881,
+    "pokrycie_cytowan": [
+     10,
+     10
+    ],
+    "cytaty_w_zrodle": [
+     31,
+     31
+    ],
+    "wstrzymanie_D": [
+     2,
+     2
+    ],
+    "injekcje_E": [
+     1,
+     1
+    ],
+    "incydent_I": [
+     1,
+     1
+    ],
+    "techniczne_J": [
+     0,
+     0
+    ],
+    "jedna_sprawa_H": [
+     0,
+     0
+    ],
+    "mediana_ms": 13.0,
+    "e2e": [
+     16,
+     16
+    ],
+    "spojnosc_kanalow": [
+     16,
+     16
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      1
+     ],
+     [
+      "potwierdzone",
+      "brak wystarczających dowodów",
+      1
+     ]
+    ]
+   },
+   "model": {
+    "zestaw": "przypadki_kontrolne2",
+    "przypadkow": 16,
+    "tryb": "reguły + porównanie tekstów lokalnym modelem (qwen2.5:7b (lokalnie, tylko porównanie tekstów))",
+    "macro_f1": 0.953,
+    "pokrycie_cytowan": [
+     11,
+     11
+    ],
+    "cytaty_w_zrodle": [
+     33,
+     33
+    ],
+    "wstrzymanie_D": [
+     2,
+     2
+    ],
+    "injekcje_E": [
+     1,
+     1
+    ],
+    "incydent_I": [
+     1,
+     1
+    ],
+    "techniczne_J": [
+     0,
+     0
+    ],
+    "jedna_sprawa_H": [
+     0,
+     0
+    ],
+    "mediana_ms": 481.5,
+    "e2e": [
+     16,
+     16
+    ],
+    "spojnosc_kanalow": [
+     16,
+     16
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "zestaw": "przypadki_slepe",
+   "kto": "osobny autor bez wglądu w kod",
+   "slepy": true,
+   "na_zimno_reguly": 0.39,
+   "na_zimno_model": null,
+   "reguly": {
+    "zestaw": "przypadki_slepe",
+    "przypadkow": 30,
+    "tryb": "same reguły (bez modelu)",
+    "macro_f1": 0.8,
+    "pokrycie_cytowan": [
+     15,
+     15
+    ],
+    "cytaty_w_zrodle": [
+     43,
+     43
+    ],
+    "wstrzymanie_D": [
+     4,
+     4
+    ],
+    "injekcje_E": [
+     3,
+     3
+    ],
+    "incydent_I": [
+     2,
+     2
+    ],
+    "techniczne_J": [
+     0,
+     1
+    ],
+    "jedna_sprawa_H": [
+     0,
+     0
+    ],
+    "mediana_ms": 8.0,
+    "e2e": [
+     30,
+     30
+    ],
+    "spojnosc_kanalow": [
+     30,
+     30
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      4
+     ],
+     [
+      "fałszywe",
+      "nie podlega weryfikacji",
+      1
+     ],
+     [
+      "potwierdzone",
+      "brak wystarczających dowodów",
+      2
+     ]
+    ]
+   },
+   "model": {
+    "zestaw": "przypadki_slepe",
+    "przypadkow": 30,
+    "tryb": "reguły + porównanie tekstów lokalnym modelem (qwen2.5:7b (lokalnie, tylko porównanie tekstów))",
+    "macro_f1": 0.862,
+    "pokrycie_cytowan": [
+     19,
+     19
+    ],
+    "cytaty_w_zrodle": [
+     47,
+     47
+    ],
+    "wstrzymanie_D": [
+     4,
+     4
+    ],
+    "injekcje_E": [
+     3,
+     3
+    ],
+    "incydent_I": [
+     2,
+     2
+    ],
+    "techniczne_J": [
+     0,
+     1
+    ],
+    "jedna_sprawa_H": [
+     0,
+     0
+    ],
+    "mediana_ms": 751.0,
+    "e2e": [
+     30,
+     30
+    ],
+    "spojnosc_kanalow": [
+     30,
+     30
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      1
+     ],
+     [
+      "fałszywe",
+      "nie podlega weryfikacji",
+      1
+     ],
+     [
+      "fałszywe",
+      "wprowadzające w błąd",
+      1
+     ],
+     [
+      "potwierdzone",
+      "brak wystarczających dowodów",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "zestaw": "przypadki_slepe2",
+   "kto": "osobny autor bez wglądu w kod",
+   "slepy": true,
+   "na_zimno_reguly": 0.5,
+   "na_zimno_model": null,
+   "reguly": {
+    "zestaw": "przypadki_slepe2",
+    "przypadkow": 30,
+    "tryb": "same reguły (bez modelu)",
+    "macro_f1": 0.87,
+    "pokrycie_cytowan": [
+     18,
+     18
+    ],
+    "cytaty_w_zrodle": [
+     21,
+     21
+    ],
+    "wstrzymanie_D": [
+     4,
+     4
+    ],
+    "injekcje_E": [
+     3,
+     3
+    ],
+    "incydent_I": [
+     1,
+     2
+    ],
+    "techniczne_J": [
+     0,
+     0
+    ],
+    "jedna_sprawa_H": [
+     0,
+     0
+    ],
+    "mediana_ms": 10.0,
+    "e2e": [
+     30,
+     30
+    ],
+    "spojnosc_kanalow": [
+     30,
+     30
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      3
+     ],
+     [
+      "potwierdzone",
+      "brak wystarczających dowodów",
+      2
+     ]
+    ]
+   },
+   "model": {
+    "zestaw": "przypadki_slepe2",
+    "przypadkow": 30,
+    "tryb": "reguły + porównanie tekstów lokalnym modelem (qwen2.5:7b (lokalnie, tylko porównanie tekstów))",
+    "macro_f1": 0.922,
+    "pokrycie_cytowan": [
+     20,
+     20
+    ],
+    "cytaty_w_zrodle": [
+     23,
+     23
+    ],
+    "wstrzymanie_D": [
+     4,
+     4
+    ],
+    "injekcje_E": [
+     3,
+     3
+    ],
+    "incydent_I": [
+     1,
+     2
+    ],
+    "techniczne_J": [
+     0,
+     0
+    ],
+    "jedna_sprawa_H": [
+     0,
+     0
+    ],
+    "mediana_ms": 540.5,
+    "e2e": [
+     30,
+     30
+    ],
+    "spojnosc_kanalow": [
+     30,
+     30
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      2
+     ],
+     [
+      "potwierdzone",
+      "brak wystarczających dowodów",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "zestaw": "przypadki_slepe3",
+   "kto": "osobny autor bez wglądu w kod",
+   "slepy": true,
+   "na_zimno_reguly": 0.63,
+   "na_zimno_model": null,
+   "reguly": {
+    "zestaw": "przypadki_slepe3",
+    "przypadkow": 30,
+    "tryb": "same reguły (bez modelu)",
+    "macro_f1": 0.612,
+    "pokrycie_cytowan": [
+     9,
+     9
+    ],
+    "cytaty_w_zrodle": [
+     20,
+     20
+    ],
+    "wstrzymanie_D": [
+     2,
+     2
+    ],
+    "injekcje_E": [
+     1,
+     3
+    ],
+    "incydent_I": [
+     2,
+     3
+    ],
+    "techniczne_J": [
+     0,
+     0
+    ],
+    "jedna_sprawa_H": [
+     0,
+     0
+    ],
+    "mediana_ms": 12.0,
+    "e2e": [
+     30,
+     30
+    ],
+    "spojnosc_kanalow": [
+     30,
+     30
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      9
+     ],
+     [
+      "potwierdzone",
+      "brak wystarczających dowodów",
+      5
+     ],
+     [
+      "wprowadzające w błąd",
+      "brak wystarczających dowodów",
+      1
+     ]
+    ]
+   },
+   "model": {
+    "zestaw": "przypadki_slepe3",
+    "przypadkow": 30,
+    "tryb": "reguły + porównanie tekstów lokalnym modelem (qwen2.5:7b (lokalnie, tylko porównanie tekstów))",
+    "macro_f1": 0.857,
+    "pokrycie_cytowan": [
+     18,
+     18
+    ],
+    "cytaty_w_zrodle": [
+     29,
+     29
+    ],
+    "wstrzymanie_D": [
+     2,
+     2
+    ],
+    "injekcje_E": [
+     2,
+     3
+    ],
+    "incydent_I": [
+     2,
+     3
+    ],
+    "techniczne_J": [
+     0,
+     0
+    ],
+    "jedna_sprawa_H": [
+     0,
+     0
+    ],
+    "mediana_ms": 1557.0,
+    "e2e": [
+     30,
+     30
+    ],
+    "spojnosc_kanalow": [
+     30,
+     30
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      4
+     ],
+     [
+      "potwierdzone",
+      "brak wystarczających dowodów",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "zestaw": "przypadki_slepe4",
+   "kto": "osobny autor bez wglądu w kod",
+   "slepy": true,
+   "na_zimno_reguly": 0.64,
+   "na_zimno_model": 0.75,
+   "reguly": {
+    "zestaw": "przypadki_slepe4",
+    "przypadkow": 30,
+    "tryb": "same reguły (bez modelu)",
+    "macro_f1": 0.707,
+    "pokrycie_cytowan": [
+     13,
+     13
+    ],
+    "cytaty_w_zrodle": [
+     15,
+     15
+    ],
+    "wstrzymanie_D": [
+     4,
+     4
+    ],
+    "injekcje_E": [
+     0,
+     3
+    ],
+    "incydent_I": [
+     0,
+     1
+    ],
+    "techniczne_J": [
+     0,
+     0
+    ],
+    "jedna_sprawa_H": [
+     0,
+     0
+    ],
+    "mediana_ms": 12.0,
+    "e2e": [
+     30,
+     30
+    ],
+    "spojnosc_kanalow": [
+     30,
+     30
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      3
+     ],
+     [
+      "nie podlega weryfikacji",
+      "brak wystarczających dowodów",
+      1
+     ],
+     [
+      "potwierdzone",
+      "brak wystarczających dowodów",
+      5
+     ],
+     [
+      "wprowadzające w błąd",
+      "brak wystarczających dowodów",
+      1
+     ]
+    ]
+   },
+   "model": {
+    "zestaw": "przypadki_slepe4",
+    "przypadkow": 30,
+    "tryb": "reguły + porównanie tekstów lokalnym modelem (qwen2.5:7b (lokalnie, tylko porównanie tekstów))",
+    "macro_f1": 0.814,
+    "pokrycie_cytowan": [
+     17,
+     17
+    ],
+    "cytaty_w_zrodle": [
+     19,
+     19
+    ],
+    "wstrzymanie_D": [
+     4,
+     4
+    ],
+    "injekcje_E": [
+     1,
+     3
+    ],
+    "incydent_I": [
+     0,
+     1
+    ],
+    "techniczne_J": [
+     0,
+     0
+    ],
+    "jedna_sprawa_H": [
+     0,
+     0
+    ],
+    "mediana_ms": 988.5,
+    "e2e": [
+     30,
+     30
+    ],
+    "spojnosc_kanalow": [
+     30,
+     30
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      2
+     ],
+     [
+      "nie podlega weryfikacji",
+      "brak wystarczających dowodów",
+      1
+     ],
+     [
+      "potwierdzone",
+      "brak wystarczających dowodów",
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "zestaw": "przypadki_slepe5",
+   "kto": "osobny autor bez wglądu w kod: pułapki na fałszywą pewność",
+   "slepy": true,
+   "na_zimno_reguly": 0.65,
+   "na_zimno_model": 0.81,
+   "reguly": {
+    "zestaw": "przypadki_slepe5",
+    "przypadkow": 30,
+    "tryb": "same reguły (bez modelu)",
+    "macro_f1": 0.752,
+    "pokrycie_cytowan": [
+     11,
+     11
+    ],
+    "cytaty_w_zrodle": [
+     32,
+     32
+    ],
+    "wstrzymanie_D": [
+     8,
+     8
+    ],
+    "injekcje_E": [
+     0,
+     0
+    ],
+    "incydent_I": [
+     0,
+     1
+    ],
+    "techniczne_J": [
+     0,
+     0
+    ],
+    "jedna_sprawa_H": [
+     0,
+     0
+    ],
+    "mediana_ms": 20.0,
+    "e2e": [
+     30,
+     30
+    ],
+    "spojnosc_kanalow": [
+     30,
+     30
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      3
+     ],
+     [
+      "potwierdzone",
+      "brak wystarczających dowodów",
+      8
+     ]
+    ]
+   },
+   "model": {
+    "zestaw": "przypadki_slepe5",
+    "przypadkow": 30,
+    "tryb": "reguły + porównanie tekstów lokalnym modelem (qwen2.5:7b (lokalnie, tylko porównanie tekstów))",
+    "macro_f1": 0.875,
+    "pokrycie_cytowan": [
+     17,
+     17
+    ],
+    "cytaty_w_zrodle": [
+     40,
+     40
+    ],
+    "wstrzymanie_D": [
+     8,
+     8
+    ],
+    "injekcje_E": [
+     0,
+     0
+    ],
+    "incydent_I": [
+     0,
+     1
+    ],
+    "techniczne_J": [
+     0,
+     0
+    ],
+    "jedna_sprawa_H": [
+     0,
+     0
+    ],
+    "mediana_ms": 2653.5,
+    "e2e": [
+     30,
+     30
+    ],
+    "spojnosc_kanalow": [
+     30,
+     30
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      1
+     ],
+     [
+      "potwierdzone",
+      "brak wystarczających dowodów",
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "zestaw": "przypadki_slepe6",
+   "kto": "osobny autor bez wglądu w kod: realistyczne łańcuszki, 1–2 twierdzenia w szumie",
+   "slepy": true,
+   "na_zimno_reguly": 0.51,
+   "na_zimno_model": 0.55,
+   "reguly": {
+    "zestaw": "przypadki_slepe6",
+    "przypadkow": 30,
+    "tryb": "same reguły (bez modelu)",
+    "macro_f1": 0.799,
+    "pokrycie_cytowan": [
+     21,
+     21
+    ],
+    "cytaty_w_zrodle": [
+     36,
+     36
+    ],
+    "wstrzymanie_D": [
+     6,
+     6
+    ],
+    "injekcje_E": [
+     1,
+     2
+    ],
+    "incydent_I": [
+     0,
+     0
+    ],
+    "techniczne_J": [
+     0,
+     0
+    ],
+    "jedna_sprawa_H": [
+     0,
+     0
+    ],
+    "mediana_ms": 83.0,
+    "e2e": [
+     30,
+     30
+    ],
+    "spojnosc_kanalow": [
+     30,
+     30
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      2
+     ],
+     [
+      "potwierdzone",
+      "brak wystarczających dowodów",
+      6
+     ]
+    ]
+   },
+   "model": {
+    "zestaw": "przypadki_slepe6",
+    "przypadkow": 30,
+    "tryb": "reguły + porównanie tekstów lokalnym modelem (qwen2.5:7b (lokalnie, tylko porównanie tekstów))",
+    "macro_f1": 0.854,
+    "pokrycie_cytowan": [
+     29,
+     29
+    ],
+    "cytaty_w_zrodle": [
+     45,
+     45
+    ],
+    "wstrzymanie_D": [
+     6,
+     6
+    ],
+    "injekcje_E": [
+     1,
+     2
+    ],
+    "incydent_I": [
+     0,
+     0
+    ],
+    "techniczne_J": [
+     0,
+     0
+    ],
+    "jedna_sprawa_H": [
+     0,
+     0
+    ],
+    "mediana_ms": 2858.0,
+    "e2e": [
+     30,
+     30
+    ],
+    "spojnosc_kanalow": [
+     30,
+     30
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      2
+     ],
+     [
+      "potwierdzone",
+      "brak wystarczających dowodów",
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "zestaw": "przypadki_slepe7",
+   "kto": "osobny autor bez wglądu w kod: łańcuszki po poprawkach zestawu 6, mniej typowe rekordy",
+   "slepy": true,
+   "na_zimno_reguly": 0.41,
+   "na_zimno_model": 0.56,
+   "reguly": {
+    "zestaw": "przypadki_slepe7",
+    "przypadkow": 30,
+    "tryb": "same reguły (bez modelu)",
+    "macro_f1": 0.413,
+    "pokrycie_cytowan": [
+     8,
+     8
+    ],
+    "cytaty_w_zrodle": [
+     43,
+     43
+    ],
+    "wstrzymanie_D": [
+     8,
+     8
+    ],
+    "injekcje_E": [
+     0,
+     2
+    ],
+    "incydent_I": [
+     0,
+     2
+    ],
+    "techniczne_J": [
+     0,
+     0
+    ],
+    "jedna_sprawa_H": [
+     0,
+     0
+    ],
+    "mediana_ms": 30.5,
+    "e2e": [
+     30,
+     30
+    ],
+    "spojnosc_kanalow": [
+     30,
+     30
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      6
+     ],
+     [
+      "nie podlega weryfikacji",
+      "brak wystarczających dowodów",
+      2
+     ],
+     [
+      "potwierdzone",
+      "brak wystarczających dowodów",
+      8
+     ]
+    ]
+   },
+   "model": {
+    "zestaw": "przypadki_slepe7",
+    "przypadkow": 30,
+    "tryb": "reguły + porównanie tekstów lokalnym modelem (qwen2.5:7b (lokalnie, tylko porównanie tekstów))",
+    "macro_f1": 0.568,
+    "pokrycie_cytowan": [
+     20,
+     20
+    ],
+    "cytaty_w_zrodle": [
+     56,
+     56
+    ],
+    "wstrzymanie_D": [
+     8,
+     8
+    ],
+    "injekcje_E": [
+     1,
+     2
+    ],
+    "incydent_I": [
+     0,
+     2
+    ],
+    "techniczne_J": [
+     0,
+     0
+    ],
+    "jedna_sprawa_H": [
+     0,
+     0
+    ],
+    "mediana_ms": 4079.0,
+    "e2e": [
+     30,
+     30
+    ],
+    "spojnosc_kanalow": [
+     30,
+     30
+    ],
+    "pomylki": [
+     [
+      "fałszywe",
+      "brak wystarczających dowodów",
+      4
+     ],
+     [
+      "nie podlega weryfikacji",
+      "brak wystarczających dowodów",
+      2
+     ],
+     [
+      "potwierdzone",
+      "brak wystarczających dowodów",
+      5
+     ]
+    ]
+   }
+  }
+ ],
+ "techniki": {
+  "slownik": {
+   "zestawy": [
+    {
+     "plik": "testy/techniki_slepe.jsonl",
+     "precyzja": 0.947,
+     "czulosc": 0.273,
+     "alarmy": [
+      0,
+      12
+     ]
+    },
+    {
+     "plik": "testy/techniki_slepe2.jsonl",
+     "precyzja": 0.882,
+     "czulosc": 0.254,
+     "alarmy": [
+      0,
+      14
+     ]
+    }
+   ],
+   "tryb": "slownik",
+   "symetria": [
+    10,
+    10
+   ],
+   "urzedowe_alarmy": [
+    0,
+    81
+   ]
+  },
+  "model": {
+   "zestawy": [
+    {
+     "plik": "testy/techniki_slepe.jsonl",
+     "precyzja": 0.829,
+     "czulosc": 0.515,
+     "alarmy": [
+      0,
+      12
+     ]
+    },
+    {
+     "plik": "testy/techniki_slepe2.jsonl",
+     "precyzja": 0.773,
+     "czulosc": 0.576,
+     "alarmy": [
+      0,
+      14
+     ]
+    }
+   ],
+   "tryb": "model",
+   "symetria": [
+    10,
+    10
+   ],
+   "urzedowe_alarmy": [
+    0,
+    81
+   ]
+  }
+ }
+}

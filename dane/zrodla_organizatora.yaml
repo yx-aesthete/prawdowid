@@ -1,0 +1,21 @@
+# Dodatkowe źródła z listy przekazanej przez organizatora (dane/organizator/zrodla-gov-od-organizatora.txt, 21.11).
+# Czyta je skrypty/dopisz_zrodla.py (dopisuje do korpusu, nie przebudowuje go).
+# Pominięte z listy (powód w docs/ZRODLA-KORPUSU.md): strony renderowane skryptem bez treści w HTML
+# (odyseusz.gov.pl, gov.pl/web/gov/ostrzezenia, drogi.gddkia.gov.pl, ulc.gov.pl, meteo/hydro/baltyk.imgw.pl,
+# monitoring.paa.gov.pl, sar.gov.pl), robots.txt zabrania (moje.cert.pl, utk.gov.pl), błąd certyfikatu (portalpasazera.pl).
+lista:
+  - {url: "https://www.gov.pl/web/rcb/strona-glowna-rzadowego-centrum-bezpieczenstwa", baza: "https://www.gov.pl", wzorzec: 'href="(/web/rcb/alert-rcb[a-z0-9-]+)"', limit: 5, tagi: [rcb, alert, bezpieczenstwo]}
+  - {url: "https://www.gov.pl/web/gis/ostrzezenia", baza: "https://www.gov.pl", wzorzec: 'href="(/web/gis/(?:aktualizacja-)?ostrzezeni[ea]-publiczne[a-z0-9-]+)"', limit: 6, tagi: [gis, zywnosc, zdrowie, ostrzezenie]}
+  - {url: "https://www.gov.pl/web/obrona-narodowa/aktualnosci5", baza: "https://www.gov.pl", wzorzec: '(?s)class="date">\s*\d\d\.\d\d\.\d{4}\s*</span>.{0,200}?<a href="(/web/obrona-narodowa/[^"]+)"', limit: 6, tagi: [mon, wojsko, bezpieczenstwo]}
+  - {url: "https://www.gov.pl/web/premier", baza: "https://www.gov.pl", wzorzec: '(?s)class="date">\s*\d\d\.\d\d\.\d{4}\s*</span>.{0,200}?<a href="(/web/premier/[^"]+)"', limit: 4, tagi: [kprm, rzad]}
+  - {url: "https://www.gov.pl/web/mswia", baza: "https://www.gov.pl", wzorzec: '(?s)class="date">\s*\d\d\.\d\d\.\d{4}\s*</span>.{0,200}?<a href="(/web/mswia/[^"]+)"', limit: 4, tagi: [mswia, bezpieczenstwo]}
+  - {url: "https://www.gov.pl/web/kgpsp/aktualnosci", baza: "https://www.gov.pl", wzorzec: '(?s)class="date">\s*\d\d\.\d\d\.\d{4}\s*</span>.{0,200}?<a href="(/web/kgpsp/[^"]+)"', limit: 3, tagi: [psp, straz]}
+  - {url: "https://www.gov.pl/web/infrastruktura/aktualnosci", baza: "https://www.gov.pl", wzorzec: '(?s)class="date">\s*\d\d\.\d\d\.\d{4}\s*</span>.{0,200}?<a href="(/web/infrastruktura/[^"]+)"', limit: 3, tagi: [infrastruktura, transport]}
+  - {url: "https://policja.pl/pol/aktualnosci", baza: "https://policja.pl", wzorzec: 'href="(/pol/aktualnosci/2\d{5},[^"]+\.html)"', limit: 6, tagi: [policja, oszustwa, bezpieczenstwo]}
+url:
+  - {url: "https://www.gov.pl/web/rcb/raport-dobowy3", tagi: [rcb, bezpieczenstwo]}
+  - {url: "https://www.gov.pl/web/mswia/regionalny-system-ostrzegania", tagi: [rso, ostrzezenie]}
+  - {url: "https://www.gov.pl/web/infrastruktura/prawa-pasazerow", tagi: [pasazerowie, transport, ue]}
+  - {url: "https://www.gov.pl/web/gddkia/informacja-drogowa---19-111", tagi: [drogi, transport]}
+  - {url: "https://www.gov.pl/web/wody-polskie/komunikaty-nawigacyjne", tagi: [zegluga, wody]}
+  - {url: "https://www.ums.gov.pl/bezpieczenstwo-morskie/warunki-zeglugi", tagi: [zegluga, morze]}

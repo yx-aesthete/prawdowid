@@ -1,0 +1,12 @@
+# Status źródeł: tylko do NEUTRALNEGO ostrzeżenia, nigdy jako podstawa werdyktu (pkt 5 treści zadania).
+# Każdy wpis musi mieć podstawę prawną albo publiczne źródło i datę weryfikacji.
+- domeny: [rt.com, actualidad.rt.com, francais.rt.com, de.rt.com]
+  status: "Nadawca RT objęty zakazem nadawania w UE"
+  podstawa: "Rozporządzenie Rady (UE) 2022/350 z 1 marca 2022 r. zmieniające rozporządzenie (UE) nr 833/2014"
+  link: "https://eur-lex.europa.eu/eli/reg/2022/350/oj"
+  zweryfikowano: "2026-11-21"
+- domeny: [sputniknews.com, sputnikglobe.com, pl.sputniknews.com]
+  status: "Sputnik objęty zakazem nadawania w UE"
+  podstawa: "Rozporządzenie Rady (UE) 2022/350 z 1 marca 2022 r. zmieniające rozporządzenie (UE) nr 833/2014"
+  link: "https://eur-lex.europa.eu/eli/reg/2022/350/oj"
+  zweryfikowano: "2026-11-21"

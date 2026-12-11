@@ -1,0 +1,59 @@
+# Jawny słownik technik manipulacji (karta „Jak tekst próbuje sterować”).
+# Technika NIE jest werdyktem: prawdziwy tekst też może jej używać. Pokazujemy fragment, nazwę i jak to działa.
+# Nazwy według taksonomii technik perswazji SemEval-2023 Task 3 (Piskorski i in., 2023, https://aclanthology.org/2023.semeval-1.317/)
+# oraz pięciu technik z badania prebunkingu Roozenbeek i in. (2022, Science Advances, https://pmc.ncbi.nlm.nih.gov/articles/PMC9401631).
+# Wzorce dopasowujemy do tekstu bez polskich znaków i małymi literami; „\b” to granica słowa.
+# Słownik jest symetryczny politycznie: nie zawiera nazw partii ani osób; etykiety obraźliwe są z obu stron sporu.
+techniki:
+  - id: jezyk_emocji
+    nazwa: Język emocji
+    zrodlo: "SemEval-2023: Loaded Language; Roozenbeek i in. 2022: emotional language"
+    jak_dziala: "Mocne, nacechowane słowa mają wywołać strach albo oburzenie, zanim czytelnik sprawdzi fakty."
+    wzorce: ['\bszok\w*', '\bskandal\w*', '\bprzeraza\w*', '\bmasakr\w*', '\bhanb\w*', '\bhorror\w*', '\bkoszmar\w*', '\bzbrodni\w*', '!{2,}']
+  - id: straszenie
+    nazwa: Straszenie
+    zrodlo: "SemEval-2023: Appeal to Fear/Prejudice"
+    jak_dziala: "Tekst zapowiada utratę czegoś ważnego (pieniędzy, wolności, zdrowia dzieci), żeby odbiorca działał pod wpływem lęku."
+    wzorce: ['\bzabior\w*\s+(?:nam|ci|wam)\b', '\bstracisz\b', '\bstracimy\b', '\bkoniec\s+z\b', '\bzanim\s+bedzie\s+za\s+pozno\b', '\bzagrozeni\w*\s+dla\s+(?:naszych\s+)?dzieci\b', '\bniebezpieczn\w*\s+dla\s+dzieci\b', '\bbedziemy\s+niewolnik\w*\b']
+  - id: presja_czasu
+    nazwa: Presja czasu i nakaz udostępniania
+    zrodlo: "SemEval-2023: Slogans / Conversation Killer (pokrewne); wezwanie do natychmiastowego rozpowszechniania"
+    jak_dziala: "Pośpiech („zanim usuną”, „pilne”) odbiera czas na sprawdzenie, a prośba o udostępnienie robi z czytelnika przekaźnik."
+    wzorce: ['\budostepnij(?:cie)?\b', '\budostepniaj(?:cie)?\b', '\bpodaj\s+dalej\b', '\bprzeslij\s+dalej\b', '\bzanim\s+(?:to\s+)?(?:usuna|skasuja|zablokuja)\b', '\bpilne\s*!', '^\s*pilne\b', '\bnatychmiast\s+(?:udostepnij|przeslij|wyplac|wycofaj|sprawdz)\w*', '\bostatnia\s+szansa\b', '\bpuszczaj\s+dalej\b']
+  - id: ukryta_prawda
+    nazwa: „Ukrywają przed Tobą prawdę”
+    zrodlo: "SemEval-2023: Doubt; narracja spiskowa"
+    jak_dziala: "Tekst sugeruje, że media i instytucje celowo milczą. Brak źródła przedstawia jako dowód zmowy."
+    wzorce: ['\bmedia\s+(?:o\s+tym\s+)?milcz\w*', '\bnie\s+powiedz\w*\s+(?:ci|wam)\b', '\bukrywaj\w*', '\bnikt\s+o\s+tym\s+nie\s+mowi\b', '\bprawd\w*,?\s+ktor\w*\s+(?:ukrywaj|nie\s+chca)', '\boni\s+nie\s+chca,?\s+(?:zebys|zeby)\b', '\bcenzur\w*']
+  - id: falszywa_dychotomia
+    nazwa: Fałszywa dychotomia
+    zrodlo: "SemEval-2023: False Dilemma / No Choice; Roozenbeek i in. 2022: false dichotomy"
+    jak_dziala: "Pokazuje tylko dwie możliwości, choć jest ich więcej, żeby wymusić wybór „naszej” strony."
+    dla_modelu: "Wskazuj tylko, gdy tekst wprost zestawia dokładnie dwie opcje (np. „albo… albo…”, „kto nie z nami, ten…”). Samo twierdzenie to nie dychotomia."
+    wzorce: ['\balbo\s+jestes\s+z\s+nami\b', '\bnie\s+ma\s+innego\s+wyjscia\b', '\bjedyn\w*\s+wyjsci\w*\b', '\balbo\s+\w+(?:\s+\w+){0,4},?\s+albo\s+\w+', '\bkto\s+nie\s+jest\s+z\s+nami\b']
+  - id: koziol_ofiarny
+    nazwa: Kozioł ofiarny
+    zrodlo: "Roozenbeek i in. 2022: scapegoating; SemEval-2023: Causal Oversimplification (pokrewne)"
+    jak_dziala: "Złożony problem zostaje zrzucony na jedną grupę ludzi, co upraszcza przyczyny i kieruje złość na nią."
+    dla_modelu: "Wskazuj tylko, gdy tekst wprost obwinia grupę ludzi za problem („to przez nich”, „winni są…”)."
+    wzorce: ['\bwszystko\s+przez\b', '\bto\s+(?:ich\s+)?win\w*\b', '\bwinn\w*\s+(?:sa|jest)\b', '\bwszystko\s+przez\s+nich\b', '\bto\s+oni\s+(?:sa\s+)?winn\w*']
+  - id: etykietowanie
+    nazwa: Obraźliwe etykiety
+    zrodlo: "SemEval-2023: Name Calling/Labeling; Roozenbeek i in. 2022: ad hominem"
+    jak_dziala: "Obraźliwa etykieta zastępuje argument: zamiast o faktach mówi się o tym, kim „oni” są."
+    wzorce: ['\bzdrajc\w*', '\bzdradzieck\w*', '\bpachol\w*', '\bslugus\w*', '\bonuc\w*', '\bszur\w*', '\blewact\w*', '\bfaszy\w*', '\bbanda\b', '\bmanipulator\w*', '\bfoliarz\w*', '\bpisior\w*', '\bpeowc\w*', '\bkacap\w*', '\bbanderowc\w*']
+  - id: pseudoautorytet
+    nazwa: Autorytet bez nazwiska
+    zrodlo: "SemEval-2023: Appeal to Authority"
+    jak_dziala: "„Naukowcy”, „eksperci” albo „znajomy lekarz” bez nazwiska i źródła mają nadać tekstowi wiarygodność, której nie da się sprawdzić."
+    wzorce: ['\bnaukowcy\s+(?:udowodnil\w*|potwierdzil\w*|alarmuj\w*|ostrzegaj\w*)', '\beksperci\s+(?:alarmuj\w*|ostrzegaj\w*|potwierdzaj\w*)', '\blekarze\s+(?:alarmuj\w*|ostrzegaj\w*)', '\bznajom\w*\s+(?:lekarz|lekarka|policjant\w*|zolnierz\w*|pielegniark\w*)', '\bbadania\s+(?:pokazuj\w*|dowodz\w*)\s+ze\b']
+  - id: wszyscy_wiedza
+    nazwa: „Wszyscy to wiedzą”
+    zrodlo: "SemEval-2023: Appeal to Popularity / Exaggeration"
+    jak_dziala: "Powołanie się na to, że „wszyscy wiedzą” albo „miliony ludzi”, ma zastąpić dowód."
+    wzorce: ['\bwszyscy\s+(?:to\s+)?wiedz\w*', '\bkazdy\s+(?:to\s+)?wie\b', '\bmiliony\s+(?:ludzi|polakow)\b', '\bcala\s+polska\s+(?:mowi|wie)\b']
+  - id: whataboutism
+    nazwa: Odwracanie zarzutu („a wy?”)
+    zrodlo: "SemEval-2023: Whataboutism"
+    jak_dziala: "Zamiast odpowiedzieć na zarzut, tekst przerzuca uwagę na rzekome winy drugiej strony."
+    wzorce: ['\ba\s+co\s+z\s+(?:tym|tymi|nimi)\b', '\ba\s+(?:oni|wy)\s+to\s+(?:niby\s+)?(?:lepsi|co)\b', '\ba\s+jak\s+(?:oni|wy)\s+(?:to\s+)?robil\w*']

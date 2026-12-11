@@ -1,0 +1,122 @@
+# Lista wejściowa korpusu PRAWDOWID (czyta ją skrypty/buduj_korpus.py).
+# Rodzaje wpisów:
+#   url        – jedna konkretna strona
+#   lista      – strona z listą/wyszukiwarką; skrypt bierze linki pasujące do `wzorzec` (regex), max `limit`
+#   wikipedia  – tytuły haseł pl.wikipedia.org (pobierana strona /wiki/<tytuł>, sam wstęp)
+#   eli        – akty prawne z api.sejm.gov.pl (ELI): metadane JSON + tekst HTML, jeśli jest
+#   euvsdisinfo – wyniki wyszukiwania bazy EUvsDisinfo (strony spraw /report/ blokuje Cloudflare,
+#                 więc rekord powstaje z wiersza listy wyników: data + teza dezinformacyjna)
+# Każdy wpis ma `tagi` (temat) — przechodzą do rekordów.
+
+wikipedia:
+  - {tytul: "Pakt o migracji i azylu", tagi: [migracja, ue]}
+  - {tytul: "Europejski Zielony Ład", tagi: [zielony-lad, ue, klimat]}
+  - {tytul: "Rodzina 800 plus", tagi: [800plus, swiadczenia]}
+  - {tytul: "Szczepionka", tagi: [szczepionki, zdrowie]}
+  - {tytul: "Szczepionka przeciw COVID-19", tagi: [szczepionki, zdrowie, covid]}
+  - {tytul: "5G", tagi: [5g, technologia]}
+  - {tytul: "Centralny Port Komunikacyjny", tagi: [cpk, infrastruktura]}
+  - {tytul: "NATO", tagi: [nato, bezpieczenstwo]}
+  - {tytul: "Inwazja Rosji na Ukrainę", tagi: [wojna, ukraina, rosja]}
+  - {tytul: "Sankcje wobec Rosji w związku z inwazją na Ukrainę", tagi: [sankcje, rosja, ue]}
+  - {tytul: "Kryzys zbożowy w Polsce (2023)", tagi: [zboze, ukraina, rolnictwo]}
+  - {tytul: "Kodeks wyborczy", tagi: [wybory, prawo]}
+  - {tytul: "Państwowa Komisja Wyborcza", tagi: [wybory]}
+  - {tytul: "Euro", tagi: [euro, waluta]}
+  - {tytul: "Strefa euro", tagi: [euro, ue]}
+  - {tytul: "Cyfrowe euro", tagi: [gotowka, euro, cbdc]}
+  - {tytul: "Gotówka", tagi: [gotowka]}
+  - {tytul: "Główny Urząd Statystyczny", tagi: [gus, statystyka]}
+  - {tytul: "Ludność Polski", tagi: [gus, ludnosc]}
+  - {tytul: "Inflacja", tagi: [inflacja, gospodarka]}
+  - {tytul: "Bezrobocie", tagi: [bezrobocie, gospodarka]}
+  - {tytul: "Produkt krajowy brutto", tagi: [pkb, gospodarka]}
+  - {tytul: "Polska w Unii Europejskiej", tagi: [ue, czlonkostwo]}
+  - {tytul: "Unia Europejska", tagi: [ue]}
+  - {tytul: "Konstytucja Rzeczypospolitej Polskiej", tagi: [konstytucja, prawo]}
+  - {tytul: "Dezinformacja", tagi: [dezinformacja]}
+  - {tytul: "Fake news", tagi: [dezinformacja, rosja]}
+  - {tytul: "Kryzys uchodźczy w Europie (od 2022)", tagi: [ukraina, uchodzcy]}
+  - {tytul: "Kryzys migracyjny na granicy Białorusi z Unią Europejską", tagi: [migracja, granica, bialorus]}
+  - {tytul: "Energetyka jądrowa w Polsce", tagi: [energia, atom]}
+  - {tytul: "Energia elektryczna", tagi: [energia, ceny]}
+  - {tytul: "Europejski System Handlu Emisjami", tagi: [energia, klimat, ets]}
+  - {tytul: "Samochód elektryczny", tagi: [2035, auta, klimat]}
+  - {tytul: "Traktat Północnoatlantycki", tagi: [nato, art5]}
+  - {tytul: "Rada Unii Europejskiej", tagi: [ue, instytucje]}
+  - {tytul: "Parlament Europejski", tagi: [ue, instytucje]}
+
+eli:
+  - {wydawca: DU, rok: 1997, poz: 483, tagi: [konstytucja, prawo]}
+  - {wydawca: DU, rok: 2011, poz: 112, tagi: [wybory, prawo]}
+  - {wydawca: DU, rok: 2022, poz: 583, tagi: [ukraina, uchodzcy, swiadczenia]}
+  - {wydawca: DU, rok: 2016, poz: 195, tagi: [800plus, swiadczenia]}
+  - {wydawca: DU, rok: 2004, poz: 864, tagi: [ue, czlonkostwo]}
+  - {wydawca: DU, rok: 2018, poz: 1089, tagi: [cpk, infrastruktura]}
+  - {wydawca: DU, rok: 1997, poz: 938, tagi: [nbp, waluta, gotowka]}
+  - {wydawca: DU, rok: 2022, poz: 2243, tagi: [energia, ceny]}
+
+url:
+  # Komisja Europejska / EBC / EUR-Lex
+  - {url: "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/european-green-deal_pl", tagi: [zielony-lad, ue, klimat]}
+  - {url: "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/pact-migration-and-asylum_pl", tagi: [migracja, ue]}
+  - {url: "https://www.ecb.europa.eu/euro/digital_euro/html/index.pl.html", tagi: [gotowka, euro, cbdc]}
+  - {url: "https://www.ecb.europa.eu/euro/digital_euro/faqs/html/ecb.faq_digital_euro.pl.html", tagi: [gotowka, euro, cbdc]}
+  - {url: "https://finance.ec.europa.eu/digital-finance/digital-euro_pl", tagi: [gotowka, euro, cbdc]}
+  - {url: "https://commission.europa.eu/topics/eu-solidarity-ukraine/eu-sanctions-against-russia-following-invasion-ukraine_pl", tagi: [sankcje, rosja, ue]}
+  - {url: "https://commission.europa.eu/topics/eu-solidarity-ukraine_pl", tagi: [ukraina, ue]}
+  - {url: "https://commission.europa.eu/strategy-and-policy/policies/eu-and-ukraine_pl", tagi: [ukraina, ue]}
+  - {url: "https://commission.europa.eu/about/departments-and-executive-agencies_pl", tagi: [ue, instytucje]}
+  - {url: "https://eur-lex.europa.eu/legal-content/PL/TXT/HTML/?uri=CELEX:32023R0851", tagi: [2035, auta, klimat, ue]}
+  - {url: "https://eur-lex.europa.eu/legal-content/PL/TXT/HTML/?uri=CELEX:32024R1351", tagi: [migracja, ue]}
+  - {url: "https://eur-lex.europa.eu/legal-content/PL/TXT/HTML/?uri=CELEX:32014R0833", tagi: [sankcje, rosja, ue]}
+  - {url: "https://eur-lex.europa.eu/legal-content/PL/TXT/HTML/?uri=CELEX:32021R1119", tagi: [zielony-lad, klimat, ue]}
+  - {url: "https://eur-lex.europa.eu/legal-content/PL/TXT/HTML/?uri=CELEX:32022R1104", tagi: [zboze, ukraina, ue]}
+  - {url: "https://eur-lex.europa.eu/legal-content/PL/TXT/HTML/?uri=CELEX:12016M/TXT", tagi: [ue, traktat]}
+  # NATO
+  - {url: "https://www.nato.int/cps/en/natohq/topics_110496.htm", tagi: [nato, bezpieczenstwo]}
+  - {url: "https://www.nato.int/cps/en/natohq/topics_37750.htm", tagi: [nato, ukraina]}
+  - {url: "https://www.nato.int/cps/en/natohq/topics_59378.htm", tagi: [nato, art5]}
+  - {url: "https://www.nato.int/cps/en/natohq/topics_136388.htm", tagi: [nato, flanka-wschodnia]}
+  - {url: "https://www.nato.int/cps/en/natohq/official_texts_17120.htm", tagi: [nato, art5, traktat]}
+  - {url: "https://www.nato.int/cps/en/natohq/topics_115204.htm", tagi: [nato, rosja]}
+  # Sejm – Konstytucja (tekst urzędowy)
+
+lista:
+  # Fact-checki: Demagog (sygnatariusz IFCN/EFCSN) – wyszukiwarka na tematy
+  - {url: "https://demagog.org.pl/?s=got%C3%B3wka", wzorzec: 'https://demagog\.org\.pl/(?:fake_news|wypowiedzi)/[a-z0-9-]+/', limit: 5, tagi: [gotowka]}
+  - {url: "https://demagog.org.pl/?s=800%2B", wzorzec: 'https://demagog\.org\.pl/(?:fake_news|wypowiedzi)/[a-z0-9-]+/', limit: 4, tagi: [800plus, ukraina]}
+  - {url: "https://demagog.org.pl/?s=pakt+migracyjny", wzorzec: 'https://demagog\.org\.pl/(?:fake_news|wypowiedzi)/[a-z0-9-]+/', limit: 4, tagi: [migracja, ue]}
+  - {url: "https://demagog.org.pl/?s=samochody+spalinowe", wzorzec: 'https://demagog\.org\.pl/(?:fake_news|wypowiedzi)/[a-z0-9-]+/', limit: 3, tagi: [2035, auta, zielony-lad]}
+  - {url: "https://demagog.org.pl/?s=Zielony+%C5%81ad", wzorzec: 'https://demagog\.org\.pl/(?:fake_news|wypowiedzi)/[a-z0-9-]+/', limit: 3, tagi: [zielony-lad]}
+  - {url: "https://demagog.org.pl/?s=ceny+pr%C4%85du", wzorzec: 'https://demagog\.org\.pl/(?:fake_news|wypowiedzi)/[a-z0-9-]+/', limit: 3, tagi: [energia, ceny]}
+  - {url: "https://demagog.org.pl/?s=szczepionki", wzorzec: 'https://demagog\.org\.pl/(?:fake_news|wypowiedzi)/[a-z0-9-]+/', limit: 4, tagi: [szczepionki, zdrowie]}
+  - {url: "https://demagog.org.pl/?s=5G", wzorzec: 'https://demagog\.org\.pl/(?:fake_news|wypowiedzi)/[a-z0-9-]+/', limit: 3, tagi: [5g]}
+  - {url: "https://demagog.org.pl/?s=CPK", wzorzec: 'https://demagog\.org\.pl/(?:fake_news|wypowiedzi)/[a-z0-9-]+/', limit: 3, tagi: [cpk]}
+  - {url: "https://demagog.org.pl/?s=zbo%C5%BCe+z+Ukrainy", wzorzec: 'https://demagog\.org\.pl/(?:fake_news|wypowiedzi)/[a-z0-9-]+/', limit: 3, tagi: [zboze, ukraina]}
+  - {url: "https://demagog.org.pl/?s=wybory", wzorzec: 'https://demagog\.org\.pl/(?:fake_news|wypowiedzi)/[a-z0-9-]+/', limit: 3, tagi: [wybory]}
+  - {url: "https://demagog.org.pl/?s=NATO", wzorzec: 'https://demagog\.org\.pl/(?:fake_news|wypowiedzi)/[a-z0-9-]+/', limit: 3, tagi: [nato, wojna]}
+  - {url: "https://demagog.org.pl/?s=euro+w+Polsce", wzorzec: 'https://demagog\.org\.pl/(?:fake_news|wypowiedzi)/[a-z0-9-]+/', limit: 2, tagi: [euro]}
+  - {url: "https://demagog.org.pl/?s=inflacja", wzorzec: 'https://demagog\.org\.pl/(?:fake_news|wypowiedzi)/[a-z0-9-]+/', limit: 2, tagi: [inflacja, gus]}
+  - {url: "https://demagog.org.pl/fake_news/", wzorzec: 'https://demagog\.org\.pl/fake_news/[a-z0-9-]{12,}/', limit: 6, tagi: [aktualne]}
+  # Fact-checki: AFP Sprawdzam (IFCN/EFCSN) – najnowsze
+  - {url: "https://sprawdzam.afp.com/list", wzorzec: '/doc\.afp\.com\.[A-Za-z0-9]+', baza: "https://sprawdzam.afp.com", limit: 14, tagi: [aktualne]}
+  - {url: "https://sprawdzam.afp.com/list?page=1", wzorzec: '/doc\.afp\.com\.[A-Za-z0-9]+', baza: "https://sprawdzam.afp.com", limit: 8, tagi: [aktualne]}
+  # Urzędowe: gov.pl (sekcje), GUS, CERT Polska
+  - {url: "https://www.gov.pl/web/baza-wiedzy", wzorzec: 'href="(/web/baza-wiedzy/[a-z0-9-]{6,})"', baza: "https://www.gov.pl", limit: 8, tagi: [cyberbezpieczenstwo, dezinformacja]}
+  - {url: "https://www.gov.pl/web/udsc", wzorzec: 'href="(/web/udsc/[a-z0-9-]{6,})"', baza: "https://www.gov.pl", limit: 5, tagi: [migracja, ukraina]}
+  - {url: "https://www.gov.pl/web/rodzina", wzorzec: 'href="(/web/rodzina/[a-z0-9-]{6,})"', baza: "https://www.gov.pl", limit: 5, tagi: [swiadczenia, 800plus]}
+  - {url: "https://www.gov.pl/web/klimat", wzorzec: 'href="(/web/klimat/[a-z0-9-]{6,})"', baza: "https://www.gov.pl", limit: 4, tagi: [energia, klimat]}
+  - {url: "https://www.gov.pl/web/dyplomacja", wzorzec: 'href="(/web/dyplomacja/[a-z0-9-]{6,})"', baza: "https://www.gov.pl", limit: 4, tagi: [msz, dyplomacja]}
+  - {url: "https://www.gov.pl/web/rolnictwo", wzorzec: 'href="(/web/rolnictwo/[a-z0-9-]{6,})"', baza: "https://www.gov.pl", limit: 3, tagi: [rolnictwo, zboze]}
+  - {url: "https://stat.gov.pl/", wzorzec: 'href="(https://publikacje\.new\.stat\.gov\.pl/portal-publikacje/[a-z0-9-]+)"', limit: 6, tagi: [gus, statystyka, inflacja]}
+  - {url: "https://stat.gov.pl/", wzorzec: 'href="(/aktualnosci/[a-z0-9-]{8,})"', baza: "https://stat.gov.pl", limit: 6, tagi: [gus, statystyka]}
+
+euvsdisinfo:
+  - {szukaj: "Poland grain", limit: 5, tagi: [zboze, ukraina]}
+  - {szukaj: "Poland NATO", limit: 5, tagi: [nato, wojna]}
+  - {szukaj: "Poland refugees", limit: 5, tagi: [ukraina, uchodzcy]}
+  - {szukaj: "Poland migrants", limit: 4, tagi: [migracja]}
+  - {szukaj: "Poland vaccine", limit: 3, tagi: [szczepionki]}
+  - {szukaj: "Poland elections", limit: 3, tagi: [wybory]}
+  - {szukaj: "Poland sanctions", limit: 3, tagi: [sankcje]}

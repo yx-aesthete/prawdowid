@@ -1,0 +1,248 @@
+{
+  "data_pobrania": "2026-11-21",
+  "rekordy": 133,
+  "domeny": {
+    "demagog.org.pl": 44,
+    "euvsdisinfo.eu": 28,
+    "sprawdzam.afp.com": 22,
+    "www.gov.pl": 16,
+    "api.sejm.gov.pl": 8,
+    "eur-lex.europa.eu": 6,
+    "www.nato.int": 4,
+    "commission.europa.eu": 3,
+    "www.ecb.europa.eu": 2
+  },
+  "typy": {
+    "fact-check": 66,
+    "urzedowe": 39,
+    "incydent": 28
+  },
+  "z_ocena_wydawcy": 94,
+  "oceny": {
+    "fałsz": 36,
+    "dezinformacja": 28,
+    "fałsz.": 8,
+    "obraz ai": 7,
+    "brakujący kontekst": 4,
+    "częściowy fałsz": 2,
+    "manipulacja": 2,
+    "mylące": 2,
+    "przerobione zdjęcie.": 1,
+    "częściowy fałsz.": 1,
+    "przerobione zdjęcie": 1,
+    "brak kontekstu": 1,
+    "przerobione wideo": 1
+  },
+  "bez_daty_publikacji": 27,
+  "nieudane": 52,
+  "bledy": [
+    {
+      "zrodlo": "wikipedia:Pakt o migracji i azylu",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Europejski Zielony Ład",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Rodzina 800+",
+      "powod": "RuntimeError: HTTP 404"
+    },
+    {
+      "zrodlo": "wikipedia:Szczepionka",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Szczepionka przeciw COVID-19",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:5G",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Centralny Port Komunikacyjny",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:NATO",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Inwazja Rosji na Ukrainę",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Sankcje wobec Rosji",
+      "powod": "RuntimeError: HTTP 404"
+    },
+    {
+      "zrodlo": "wikipedia:Kryzys zbożowy w Polsce",
+      "powod": "RuntimeError: HTTP 404"
+    },
+    {
+      "zrodlo": "wikipedia:Kodeks wyborczy",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Państwowa Komisja Wyborcza",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Euro",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Strefa euro",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Cyfrowe euro",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Gotówka",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Główny Urząd Statystyczny",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Ludność Polski",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Inflacja",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Bezrobocie",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Produkt krajowy brutto",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Członkostwo Polski w Unii Europejskiej",
+      "powod": "RuntimeError: HTTP 404"
+    },
+    {
+      "zrodlo": "wikipedia:Unia Europejska",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Konstytucja Rzeczypospolitej Polskiej (1997)",
+      "powod": "RuntimeError: HTTP 404"
+    },
+    {
+      "zrodlo": "wikipedia:Dezinformacja",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Rosyjska dezinformacja",
+      "powod": "RuntimeError: HTTP 404"
+    },
+    {
+      "zrodlo": "wikipedia:Kryzys uchodźczy związany z inwazją Rosji na Ukrainę",
+      "powod": "RuntimeError: HTTP 404"
+    },
+    {
+      "zrodlo": "wikipedia:Kryzys migracyjny na granicy Białorusi z Unią Europejską",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Elektrownia jądrowa w Polsce",
+      "powod": "RuntimeError: HTTP 404"
+    },
+    {
+      "zrodlo": "wikipedia:Ceny energii elektrycznej",
+      "powod": "RuntimeError: HTTP 404"
+    },
+    {
+      "zrodlo": "wikipedia:Europejski System Handlu Emisjami",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Samochód elektryczny",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Artykuł 5 Traktatu Północnoatlantyckiego",
+      "powod": "RuntimeError: HTTP 404"
+    },
+    {
+      "zrodlo": "wikipedia:Rada Unii Europejskiej",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "wikipedia:Parlament Europejski",
+      "powod": "RuntimeError: za mało tekstu we wstępie (0 zn.)"
+    },
+    {
+      "zrodlo": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/pact-migration-and-asylum_pl",
+      "powod": "RuntimeError: HTTP 429"
+    },
+    {
+      "zrodlo": "https://finance.ec.europa.eu/digital-finance/digital-euro_pl",
+      "powod": "RuntimeError: HTTP 429"
+    },
+    {
+      "zrodlo": "https://commission.europa.eu/strategy-and-policy/policies/eu-and-ukraine_pl",
+      "powod": "RuntimeError: HTTP 429"
+    },
+    {
+      "zrodlo": "https://commission.europa.eu/about/departments-and-executive-agencies_pl",
+      "powod": "RuntimeError: HTTP 429"
+    },
+    {
+      "zrodlo": "https://www.nato.int/cps/en/natohq/topics_59378.htm",
+      "powod": "RuntimeError: HTTP 404"
+    },
+    {
+      "zrodlo": "https://www.nato.int/cps/en/natohq/topics_115204.htm",
+      "powod": "RuntimeError: HTTP 404"
+    },
+    {
+      "zrodlo": "https://www.sejm.gov.pl/prawo/konst/polski/kon1.htm",
+      "powod": "RuntimeError: robots.txt zabrania"
+    },
+    {
+      "zrodlo": "https://www.gov.pl/web/udsc/kierownictwo-udsc",
+      "powod": "RuntimeError: za mało tekstu (0 zn.)"
+    },
+    {
+      "zrodlo": "https://www.gov.pl/web/udsc/struktura-organizacyjna2",
+      "powod": "RuntimeError: za mało tekstu (0 zn.)"
+    },
+    {
+      "zrodlo": "https://www.gov.pl/web/udsc/kariera",
+      "powod": "RuntimeError: za mało tekstu (0 zn.)"
+    },
+    {
+      "zrodlo": "https://www.gov.pl/web/rodzina/biura-i-departamenty",
+      "powod": "RuntimeError: za mało tekstu (0 zn.)"
+    },
+    {
+      "zrodlo": "https://www.gov.pl/web/klimat/o-ministerstwie",
+      "powod": "RuntimeError: za mało tekstu (0 zn.)"
+    },
+    {
+      "zrodlo": "https://www.gov.pl/web/klimat/podstawowe-informacje",
+      "powod": "RuntimeError: za mało tekstu (0 zn.)"
+    },
+    {
+      "zrodlo": "https://www.gov.pl/web/klimat/kierownictwo-ministerstwa",
+      "powod": "RuntimeError: za mało tekstu (0 zn.)"
+    },
+    {
+      "zrodlo": "https://www.gov.pl/web/dyplomacja/organizacja",
+      "powod": "RuntimeError: za mało tekstu (0 zn.)"
+    },
+    {
+      "zrodlo": "https://cert.pl/posts/",
+      "powod": "lista: HTTP 403"
+    }
+  ]
+}

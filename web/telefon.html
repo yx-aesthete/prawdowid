@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRAWDOWID SMS</title><link rel="stylesheet" href="/static/styl.css">
+<style>.tel{max-width:380px;margin:0 auto;border:2px solid var(--ramka);border-radius:24px;padding:16px;background:var(--karta)}
+.dymek{white-space:pre-wrap;padding:10px 12px;border-radius:14px;margin:8px 0;max-width:90%}.ja{background:var(--akcent);color:#fff;margin-left:auto}.on{border:1px solid var(--ramka)}</style></head>
+<body><main><h1>Adapter demonstracyjny SMS</h1>
+<p class="pod">Ta strona udaje telefon. Wysyła wiadomość do <code>POST /kanal/sms</code> w formacie bramki SMS (pola <code>From</code>, <code>Body</code>) i pokazuje odpowiedź, którą bramka odesłałaby jako SMS. Logika weryfikacji jest ta sama co na stronie WWW.</p>
+<div class="tel"><div id="czat" aria-live="polite"></div>
+<form id="f"><label for="t" class="pod">SMS do 8080 (numer demonstracyjny)</label><textarea id="t" required maxlength="1000"></textarea><button>Wyślij SMS</button></form></div>
+</main><script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const czat=document.querySelector("#czat");
+const linki=s=>esc(s).replace(/(\/s\/[a-f0-9]+)/g,'<a href="$1">$1</a>');
+async function wyslij(t){
+czat.insertAdjacentHTML("beforeend",`<div class="dymek ja">${esc(t)}</div>`);
+const body=new URLSearchParams({From:"+48000000000",Body:t});
+try{const r=await fetch("/kanal/sms",{method:"POST",body});const txt=await r.text();
+czat.insertAdjacentHTML("beforeend",`<div class="dymek on">${r.ok?linki(txt):"Błąd techniczny, spróbuj ponownie. To nie jest ocena treści."}</div>`);}
+catch{czat.insertAdjacentHTML("beforeend",`<div class="dymek on">Brak połączenia z usługą. To nie jest ocena treści.</div>`);}}
+document.querySelector("#f").addEventListener("submit",e=>{e.preventDefault();wyslij(document.querySelector("#t").value);});
+// ?sms=… wysyła wiadomość od razu po otwarciu (pokaz, zrzuty ekranu)
+const z=new URLSearchParams(location.search).get("sms");if(z)wyslij(z);
+</script></body></html>

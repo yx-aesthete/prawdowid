@@ -1,0 +1,119 @@
+# Katalog źródeł korpusu PRAWDOWID — do audytu.
+# typ: urzedowe | fact-check | agencja | encyklopedia | incydent
+# Skrypt skrypty/buduj_korpus.py przypisuje wydawcę, typ i licencję rekordu według domeny z tego pliku.
+# Domeny bez wpisu tutaj są odrzucane (rekord nie powstaje).
+
+zasady_ogolne:
+  kwalifikacja: >
+    Do korpusu wchodzą wyłącznie: (1) organy państwa polskiego i instytucje UE/NATO publikujące
+    w domenach urzędowych; (2) redakcje fact-checkingowe będące sygnatariuszami IFCN lub EFCSN
+    i publikujące oceny w znaczniku ClaimReview; (3) baza spraw EUvsDisinfo (East StratCom Task
+    Force, ESDZ); (4) Wikipedia jako tło encyklopedyczne (nigdy jedyne źródło werdyktu).
+  aktualizacja: >
+    Korpus odtwarza się skryptem `.venv/bin/python skrypty/buduj_korpus.py`; każdy rekord ma
+    data_pobrania. Listy (wyszukiwarki fact-checkerów, sekcje gov.pl) dają przy każdym
+    uruchomieniu najnowsze wpisy. Rekomendacja produkcyjna: przebudowa co tydzień, a rekordy
+    starsze niż 24 miesiące oznaczane w interfejsie jako „archiwalne”.
+  wykluczenie: >
+    Odrzucamy: stronę, której nie da się pobrać (kod ≠ 200, blokada, robots.txt), stronę z tekstem
+    krótszym niż 200 znaków, fact-check bez oceny w ClaimReview, domenę spoza katalogu, duplikat URL.
+    Nie dodajemy treści spoza pobranej strony (żadnych parafraz ani tekstu z pamięci).
+  prawa: >
+    Materiały urzędowe — art. 4 ustawy o prawie autorskim (nie są przedmiotem prawa autorskiego)
+    albo licencje ponownego wykorzystania UE (decyzja Komisji 2011/833/UE, CC BY 4.0).
+    Fact-checki — prawo cytatu (art. 29 pr. aut.): fragment ≤ 1200 znaków + link do oryginału.
+    Wikipedia — CC BY-SA 4.0 z atrybucją (link do hasła).
+
+zrodla:
+  - domena: www.gov.pl
+    wydawca: "Serwis Rzeczypospolitej Polskiej gov.pl (KPRM, ministerstwa, urzędy centralne)"
+    typ: urzedowe
+    licencja: "materiał urzędowy, art. 4 pr. aut."
+    kwalifikacja: "oficjalny serwis administracji rządowej"
+  - domena: stat.gov.pl
+    wydawca: "Główny Urząd Statystyczny"
+    typ: urzedowe
+    licencja: "materiał urzędowy, art. 4 pr. aut.; dane GUS do ponownego wykorzystania z podaniem źródła"
+    kwalifikacja: "centralny organ statystyki publicznej"
+  - domena: publikacje.new.stat.gov.pl
+    wydawca: "Główny Urząd Statystyczny (portal publikacji)"
+    typ: urzedowe
+    licencja: "materiał urzędowy, art. 4 pr. aut.; dane GUS do ponownego wykorzystania z podaniem źródła"
+    kwalifikacja: "centralny organ statystyki publicznej"
+  - domena: api.sejm.gov.pl
+    wydawca: "Kancelaria Sejmu RP (ELI, Dziennik Ustaw)"
+    typ: urzedowe
+    licencja: "akty normatywne, art. 4 pr. aut."
+    kwalifikacja: "urzędowe metadane i teksty aktów prawnych"
+  - domena: eur-lex.europa.eu
+    wydawca: "Urząd Publikacji UE (EUR-Lex)"
+    typ: urzedowe
+    licencja: "akty prawne UE, decyzja 2011/833/UE (ponowne wykorzystanie z podaniem źródła)"
+    kwalifikacja: "oficjalne teksty prawa UE"
+  - domena: commission.europa.eu
+    wydawca: "Komisja Europejska"
+    typ: urzedowe
+    licencja: "© Unia Europejska, CC BY 4.0 (decyzja 2011/833/UE)"
+    kwalifikacja: "instytucja UE"
+  - domena: home-affairs.ec.europa.eu
+    wydawca: "Komisja Europejska, DG HOME"
+    typ: urzedowe
+    licencja: "© Unia Europejska, CC BY 4.0 (decyzja 2011/833/UE)"
+    kwalifikacja: "instytucja UE"
+  - domena: finance.ec.europa.eu
+    wydawca: "Komisja Europejska, DG FISMA"
+    typ: urzedowe
+    licencja: "© Unia Europejska, CC BY 4.0 (decyzja 2011/833/UE)"
+    kwalifikacja: "instytucja UE"
+  - domena: www.ecb.europa.eu
+    wydawca: "Europejski Bank Centralny"
+    typ: urzedowe
+    licencja: "© EBC, reprodukcja dozwolona z podaniem źródła"
+    kwalifikacja: "instytucja UE (bank centralny strefy euro)"
+  - domena: www.nato.int
+    wydawca: "NATO (Kwatera Główna)"
+    typ: urzedowe
+    licencja: "materiały NATO, reprodukcja dozwolona z podaniem źródła"
+    kwalifikacja: "organizacja międzynarodowa, której członkiem jest Polska"
+  - domena: demagog.org.pl
+    wydawca: "Stowarzyszenie Demagog"
+    typ: fact-check
+    licencja: "prawo cytatu (art. 29 pr. aut.), fragment ≤ 1200 znaków + link"
+    kwalifikacja: "sygnatariusz IFCN i EFCSN; ocena w ClaimReview"
+  - domena: sprawdzam.afp.com
+    wydawca: "AFP Sprawdzam (Agence France-Presse)"
+    typ: fact-check
+    licencja: "prawo cytatu (art. 29 pr. aut.), fragment ≤ 1200 znaków + link"
+    kwalifikacja: "sygnatariusz IFCN i EFCSN; ocena w ClaimReview"
+  - domena: euvsdisinfo.eu
+    wydawca: "EUvsDisinfo (East StratCom Task Force, ESDZ)"
+    typ: incydent
+    licencja: "krótki fragment bazy z podaniem źródła i linkiem do sprawy"
+    kwalifikacja: "baza spraw prokremlowskiej dezinformacji prowadzona przez ESDZ"
+  - domena: pl.wikipedia.org
+    wydawca: "Wikipedia, wolna encyklopedia"
+    typ: encyklopedia
+    licencja: "CC BY-SA 4.0"
+    kwalifikacja: "tło encyklopedyczne; nie jest jedynym źródłem werdyktu"
+
+# Sprawdzone i niewłączone (stan 2026-11-21):
+  - domena: policja.pl
+    wydawca: "Komenda Główna Policji"
+    typ: urzedowe
+    licencja: "materiał urzędowy, art. 4 pr. aut."
+    kwalifikacja: "oficjalny serwis Policji; z listy źródeł przekazanej przez organizatora (21.11)"
+  - domena: www.ums.gov.pl
+    wydawca: "Urząd Morski w Szczecinie"
+    typ: urzedowe
+    licencja: "materiał urzędowy, art. 4 pr. aut."
+    kwalifikacja: "organ administracji morskiej; z listy źródeł przekazanej przez organizatora (21.11)"
+odrzucone:
+  - {domena: www.sejm.gov.pl, powod: "robots.txt zabrania pobierania /prawo/ (Konstytucję bierzemy z api.sejm.gov.pl ELI)"}
+  - {domena: cert.pl, powod: "lista wpisów /posts/ zwraca HTTP 403 dla automatycznego klienta"}
+  - {domena: pl.wikipedia.org/api, powod: "robots.txt zabrania /api/ i /w/; pobieramy stronę hasła /wiki/ i bierzemy wstęp"}
+  - {domena: www.consilium.europa.eu, powod: "HTTP 403 dla automatycznego klienta"}
+  - {domena: www.europarl.europa.eu, powod: "HTTP 403 dla automatycznego klienta"}
+  - {domena: www.pap.pl, powod: "strona startowa zwraca tylko skrypt (212 bajtów), brak treści bez JS"}
+  - {domena: konkret24.tvn24.pl, powod: "brak znacznika ClaimReview, ocena tylko w tekście narracyjnym — do dodania z ręczną weryfikacją"}
+  - {domena: fakenews.pl, powod: "brak znacznika ClaimReview z oceną — do dodania później"}
+  - {domena: euvsdisinfo.eu/report, powod: "strony pojedynczych spraw blokuje Cloudflare (403); używamy wierszy listy wyników"}
